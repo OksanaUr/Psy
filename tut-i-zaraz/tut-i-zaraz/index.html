@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Я тут і зараз</title>
+<meta name="theme-color" content="#1d5f7a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Тут і зараз">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and tender — a self-check for a client between sessions
+   IDEA a tide gauge on a quiet shore: how far the water has pulled you away from "here"
+   PICTURE one large live presence meter with three zones and a marker, score and zone name
+   COLOUR sand-white ground, deep sea blue ink, calm teal / amber / coral for the zones
+   TYPE Commissioner 700 + Commissioner (Ukrainian-made, full Cyrillic)
+   LAYOUT laptop: questions left, sticky result right; phone: title, slim sticky score bar, questions, result */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#10181f);--ink:light-dark(#14283a,#e6edf2);--soft:light-dark(#5b6b78,#9fb0bd);--panel:light-dark(#ffffff,#182430);--line:light-dark(#e3ddd2,#2a3a48);--sea:light-dark(#1d5f7a,#5fb3d1);--g:light-dark(#2f8f7a,#4fc2a6);--y:light-dark(#d39a1c,#e8b648);--r:light-dark(#cf5a43,#ef7d65);--tint:light-dark(#eef5f7,#14222c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Commissioner,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;text-wrap:balance}
+h2{font-size:22px;line-height:1.2}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.top{max-width:1240px;margin:0 auto;padding-bottom:8px}
+.lead{max-width:62ch;color:var(--soft);margin:12px 0 0}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start;padding-top:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 16px}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opts button{min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;font:inherit;font-size:13px;line-height:1.2;padding:6px 4px;cursor:pointer}
+.opts button:hover{border-color:var(--sea)}
+.opts button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--bg);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.slider{display:flex;align-items:center;gap:14px}
+input[type=range]{flex:1;accent-color:var(--sea);height:44px}
+.big10{font-size:28px;font-weight:700;width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
+.res{position:sticky;top:16px}
+.zone{font-size:clamp(30px,4vw,40px);line-height:1.05;margin:4px 0 6px}
+.score{color:var(--soft);font-size:15px}
+.meter{position:relative;height:70px;margin:22px 0 8px}
+.bar{position:absolute;inset:18px 0 18px 0;display:flex;border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%}
+.mk{position:absolute;top:6px;width:4px;height:58px;margin-left:-2px;border-radius:2px;background:var(--ink);transition:left .5s ease}
+.mk::after{content:"";position:absolute;left:-7px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--panel)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.steps{margin:18px 0 0;padding:16px 18px;border-radius:12px;background:var(--tint)}
+.steps h3{font-size:17px;margin-bottom:6px}
+.steps ol{margin:0;padding-left:1.3em}
+.steps li{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--sea);background:var(--sea);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--sea)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.sbar{display:none}
+.mine label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.mine input,.mine textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.hist{list-style:none;padding:0;margin:8px 0 0}
+.hist li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.hist .d{color:var(--soft);white-space:nowrap}
+.hist .z{white-space:nowrap;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.lower{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:0}
+@media(max-width:860px){.wrap,.lower{grid-template-columns:minmax(0,1fr)}.res{position:static}.sbar{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line);font-weight:600}}
+@media(max-width:480px){.opts{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.opts button{font-size:12px;padding:4px 2px}.panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){.mk{transition:none}}
+</style>
+</head>
+<body>
+<div class="sbar" id="sbar"><span id="sbZone">Зелена зона</span><span id="sbScore">0 / 32</span></div>
+
+<header class="band top">
+  <h1>Я тут і зараз: короткий самоскринінг</h1>
+  <p class="lead">Займає 1–2 хвилини. Відповідайте про те, як Ви почуваєтеся <b>зараз</b>, за останні 10–15 хвилин. Результат допоможе помітити, чи Ви в контакті з теперішнім, чи Вас починає «відносити», і підкаже, що зробити.</p>
+</header>
+
+<main class="band wrap">
+  <section class="panel" aria-labelledby="qh">
+    <h2 id="qh">Наскільки це про Вас зараз?</h2>
+    <p class="hint">0 — зовсім ні, 4 — дуже сильно</p>
+    <div id="qs"></div>
+    <div class="q">
+      <p id="selfL">Наскільки Ви зараз «тут», у своєму тілі та в цій кімнаті? (0 — зовсім не тут, 10 — повністю тут)</p>
+      <div class="slider"><input id="self" type="range" min="0" max="10" step="1" value="8" aria-labelledby="selfL"><span class="big10" id="selfV">8</span></div>
+    </div>
+  </section>
+
+  <aside class="panel res" aria-live="polite">
+    <div class="score">Ваш стан зараз</div>
+    <div class="zone" id="zone">Зелена зона</div>
+    <div class="score" id="scoreTxt">Сума: 0 з 32 · присутність 8/10</div>
+    <div class="meter" aria-hidden="true">
+      <div class="bar"><span style="width:25%;background:var(--g)"></span><span style="width:25%;background:var(--y)"></span><span style="width:50%;background:var(--r)"></span></div>
+      <div class="mk" id="mk" style="left:0%"></div>
+    </div>
+    <div class="ticks"><span>Тут</span><span>Віддаляюся</span><span>Мене відносить</span></div>
+    <div class="steps" id="steps"></div>
+    <div class="row">
+      <button class="btn" id="save" type="button">Зберегти в щоденник</button>
+      <button class="btn ghost" id="copy" type="button">Копіювати результат</button>
+      <button class="btn ghost" id="reset" type="button">Скинути</button>
+    </div>
+    <p class="note" id="msg">Це інструмент для самоспостереження, а не діагностика. Межі зон орієнтовні, їх варто уточнити разом із Вашим психологом.</p>
+  </aside>
+</main>
+
+<section class="band lower">
+  <div class="panel mine">
+    <h2>Мої якорі</h2>
+    <p class="hint">Заповніть разом із психологом. Зберігається лише на цьому пристрої.</p>
+    <label for="aObj">Мій якірний предмет</label>
+    <input id="aObj" placeholder="Наприклад: гладенький камінчик у кишені">
+    <label for="aSense">Мій запах / смак / відчуття</label>
+    <input id="aSense" placeholder="Наприклад: м'ятна цукерка, запах лаванди">
+    <label for="aPhrase">Моя фраза</label>
+    <textarea id="aPhrase" rows="2" placeholder="Наприклад: Я тут. Зараз 2026 рік. Я у своїй кімнаті, і я в безпеці."></textarea>
+    <label for="aPerson">Кому можу написати або подзвонити</label>
+    <input id="aPerson" placeholder="Ім'я та номер довіреної людини">
+  </div>
+  <div class="panel">
+    <h2>Мій щоденник</h2>
+    <p class="hint">Останні збережені результати. Покажіть їх психологу на сесії.</p>
+    <ul class="hist" id="hist"></ul>
+  </div>
+</section>
+
+<script>
+{
+const items=[
+ "Усе навколо здається нереальним, ніби крізь скло, туман або уві сні",
+ "Моє тіло відчувається чужим, онімілим або ніби «не моїм»",
+ "Я ніби спостерігаю за собою збоку",
+ "Звуки й голоси долинають ніби здалеку",
+ "Мені важко зосередитися на тому, що відбувається зараз",
+ "Почуття ніби вимкнулися, усе стало байдужим",
+ "Я гублю відчуття часу, не розумію, скільки минуло",
+ "Мені важко відчути опору: стопи на підлозі, спину на кріслі"
+];
+const labs=["0 ні","1 трохи","2 помірно","3 сильно","4 дуже"];
+const ans=items.map(()=>0);
+const qs=document.getElementById('qs');
+qs.innerHTML=items.map((t,i)=>`<div class="q"><p id="q${i}">${i+1}. ${t}</p><div class="opts" role="group" aria-labelledby="q${i}">${labs.map((l,v)=>`<button type="button" data-i="${i}" data-v="${v}" aria-pressed="${v===0}">${l}</button>`).join('')}</div></div>`).join('');
+const self=document.getElementById('self');
+const Z={
+ g:{name:"Зелена зона",col:"var(--g)",short:"Ви в контакті з теперішнім",steps:["Помітьте, що допомагає Вам бути тут, і зробіть це ще раз.","Відчуйте стопи на підлозі та зробіть повільний видих.","Можна повернутися до своїх справ."]},
+ y:{name:"Жовта зона",col:"var(--y)",short:"Вас починає відносити, саме час для якоря",steps:["Зупиніться. Притисніть стопи до підлоги, відчуйте, як вони тиснуть.","Візьміть у руку свій якірний предмет або скористайтеся запахом чи смаком.","Назвіть уголос 5 речей, які бачите, і 3, які чуєте.","Скажіть свою фразу: де Ви, яка сьогодні дата, скільки Вам років.","Через 2–3 хвилини пройдіть скринінг ще раз."]},
+ r:{name:"Червона зона",col:"var(--r)",short:"Вас сильно відносить, потрібна активна опора",steps:["Встаньте або змініть позу, потупайте ногами, натисніть долонями на стіл чи стіну.","Візьміть щось прохолодне в руки або м'ятну цукерку, увімкніть сильний запах.","Голосно назвіть дату, місце, свій вік і 5 предметів навколо.","Рахуйте від 100 через 7 або називайте тварин на одну літеру.","Напишіть або зателефонуйте людині зі свого списку. Не залишайтеся з цим наодинці.","Якщо Вам загрожує небезпека або Ви не можете себе контролювати, телефонуйте 112 (або 103)."]}
+};
+let cur={sum:0,s10:8,z:'g'};
+const calc=()=>{
+ const sum=ans.reduce((a,b)=>a+b,0),s10=+self.value,max4=ans.some(v=>v===4);
+ let z=sum>=16||s10<=3?'r':(sum>=8||s10<=6||max4?'y':'g');
+ return{sum,s10,z};
+};
+const render=()=>{
+ cur=calc();const z=Z[cur.z];
+ document.getElementById('zone').textContent=z.name;
+ document.getElementById('zone').style.color=z.col;
+ document.getElementById('scoreTxt').textContent=`Сума: ${cur.sum} з 32 · присутність ${cur.s10}/10`;
+ document.getElementById('selfV').textContent=cur.s10;
+ const pos=Math.min(100,Math.max(cur.sum/32*100,(10-cur.s10)/10*100*.9));
+ document.getElementById('mk').style.left=Math.max(1,Math.min(99,pos))+'%';
+ document.getElementById('steps').innerHTML=`<h3>${z.short}</h3><ol>${z.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`+(cur.z!=='g'?anchorsLine():'');
+ document.getElementById('sbZone').textContent=z.name;document.getElementById('sbZone').style.color=z.col;
+ document.getElementById('sbScore').textContent=`${cur.sum} / 32 · ${cur.s10}/10`;
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fields=['aObj','aSense','aPhrase','aPerson'];
+const anchorsLine=()=>{
+ const v=fields.map(f=>document.getElementById(f).value.trim());
+ const parts=[];
+ if(v[0])parts.push('Предмет: '+esc(v[0]));
+ if(v[1])parts.push('Відчуття: '+esc(v[1]));
+ if(v[2])parts.push('Фраза: «'+esc(v[2])+'»');
+ if(v[3])parts.push('Кому написати: '+esc(v[3]));
+ return parts.length?`<p style="margin:10px 0 0;font-size:14px"><b>Ваші якорі.</b> ${parts.join(' · ')}</p>`:'';
+};
+qs.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-i]');if(!b)return;
+ const i=+b.dataset.i,v=+b.dataset.v;ans[i]=v;
+ b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ render();
+});
+self.addEventListener('input',render);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const saved=store.get('tz-anchors',{});
+fields.forEach(f=>{const el=document.getElementById(f);if(saved[f])el.value=saved[f];el.addEventListener('input',()=>{const o={};fields.forEach(g=>o[g]=document.getElementById(g).value);store.set('tz-anchors',o);render()})});
+let hist=store.get('tz-hist',[]);
+let sample=false;
+const drawHist=()=>{
+ const h=document.getElementById('hist');
+ h.innerHTML=hist.slice(-8).reverse().map(r=>`<li><span class="d">${esc(r.d)}</span><span>Сума ${+r.sum} · присутність ${+r.s10}/10</span><span class="z"><span class="dot" style="background:${Z[r.z]?Z[r.z].col:'var(--soft)'}"></span>${Z[r.z]?Z[r.z].name.split(' ')[0]:''}</span></li>`).join('')+(hist.length?'':'<li style="display:block;color:var(--soft)">Тут з\'являться Ваші збережені результати.</li>');
+};
+const stamp=()=>{const n=new Date(),p=x=>String(x).padStart(2,'0');return `${p(n.getDate())}.${p(n.getMonth()+1)}, ${p(n.getHours())}:${p(n.getMinutes())}`};
+const msg=t=>{document.getElementById('msg').textContent=t};
+document.getElementById('save').addEventListener('click',()=>{
+ if(sample){hist=[];sample=false}
+ hist.push({d:stamp(),sum:cur.sum,s10:cur.s10,z:cur.z});hist=hist.slice(-30);store.set('tz-hist',hist);
+ drawHist();msg('Збережено в щоденник на цьому пристрої.');
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const t=`Самоскринінг «Я тут і зараз», ${stamp()}: ${Z[cur.z].name}. Сума ${cur.sum} з 32, присутність ${cur.s10}/10.`;
+ try{await navigator.clipboard.writeText(t);msg('Результат скопійовано. Можете надіслати його психологу.')}catch(e){msg(t)}
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ ans.fill(0);self.value=8;
+ qs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='0'));
+ render();msg('Відповіді скинуто.');
+});
+render();drawHist();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
