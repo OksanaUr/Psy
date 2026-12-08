@@ -164,11 +164,18 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 .blk{border-top:1px solid var(--line);padding:18px 0 8px}
 .blk h2{font-size:22px;font-weight:800}
 .blk .lead{color:var(--mute);margin:4px 0 0;font-size:15px}
-@media(max-width:520px){.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px;margin:14px auto 0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px;margin:14px auto 0}
 .figs figure{margin:0;text-align:center}
 .figs figcaption{font-weight:700;color:var(--mute);font-size:14px;margin-top:4px}
 .bsvg{width:100%;height:auto;display:block}
-.bz{fill:light-dark(#ebe8f0,#2e2c37);stroke:var(--bg);stroke-width:1.6;cursor:pointer}
+.bgrid{display:block}
+@media(min-width:900px){.page{max-width:1120px}#wheel{max-width:780px;margin:0 auto}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.bleft{position:sticky;top:10px}
+.bright .chips{justify-content:flex-start!important}
+.figs{max-width:none}
+.bsvg{max-height:calc(100vh - 150px)}}
+.bz{fill:#ebe8f0;fill:light-dark(#ebe8f0,#2e2c37);stroke:var(--bg);stroke-width:1.6;cursor:pointer}
 .bz:hover{fill:light-dark(#dcd7e5,#3c3947)}
 .bz:focus{outline:none}.bz:focus-visible,.bz.act{stroke:var(--acc);stroke-width:3}
 .zl summary{font-size:16px;min-height:48px;color:var(--acc)}
@@ -199,7 +206,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 body.draw .bsvg{touch-action:none;cursor:crosshair}
 body.draw .bz{pointer-events:none}
 </style>
-<div class="mode" role="group" aria-label="Режим роботи з тілом"><button id="mz" aria-pressed="true">Зони</button><button id="md" aria-pressed="false">Малювати</button></div>
+<div class="bgrid"><div class="bleft"><div class="mode" role="group" aria-label="Режим роботи з тілом"><button id="mz" aria-pressed="true">Зони</button><button id="md" aria-pressed="false">Малювати</button></div>
 <div id="drawtools" hidden>
 <div class="pal" id="pal"></div>
 <p class="legend" id="plegend"></p>
@@ -209,6 +216,7 @@ body.draw .bz{pointer-events:none}
 <figure><svg class="bsvg" viewBox="0 0 200 426" role="group" aria-label="Тіло спереду"><path class="bz" data-z="Лоб" tabindex="0" role="button" aria-label="Лоб" d="M73 36c0-18 12-29 27-29s27 11 27 29z"></path><path class="bz" data-z="Очі" tabindex="0" role="button" aria-label="Очі" d="M73 36h54c0 5 0 10-1 14H74c-1-4-1-9-1-14z"></path><path class="bz" data-z="Щелепа й обличчя" tabindex="0" role="button" aria-label="Щелепа й обличчя" d="M74 50h52c-2 13-13 23-26 23S76 63 74 50z"></path><path class="bz" data-z="Горло" tabindex="0" role="button" aria-label="Горло" d="M89 73h22v19H89z"></path><path class="bz" data-z="Руки" tabindex="0" role="button" aria-label="Руки" d="M40 108h5l5 12-6 50H28zM160 108h-5l-5 12 6 50h16z"></path><path class="bz" data-z="Передпліччя" tabindex="0" role="button" aria-label="Передпліччя" d="M28 170h16l-4 62H24zM172 170h-16l4 62h16z"></path><path class="bz" data-z="Кисті" tabindex="0" role="button" aria-label="Кисті" d="M32 233a11 16 0 1 0 0.01 0z"></path><path class="bz" data-z="Кисті" tabindex="0" role="button" aria-label="Кисті" d="M168 233a11 16 0 1 0 0.01 0z"></path><path class="bz" data-z="Плечі" tabindex="0" role="button" aria-label="Плечі" d="M60 92h80c10 2 17 7 20 16H40c3-9 10-14 20-16z"></path><path class="bz" data-z="Коліна" tabindex="0" role="button" aria-label="Коліна" d="M58 330h39l-1 20H60zM103 330h39l-2 20h-36z"></path><path class="bz" data-z="Стопи" tabindex="0" role="button" aria-label="Стопи" d="M66 402h29v8c0 6-4 10-10 10H60c-5 0-7-5-4-9zM105 402h29l10 9c3 4 1 9-4 9h-25c-6 0-10-4-10-10z"></path><path class="bz" data-z="Груди" tabindex="0" role="button" aria-label="Груди" d="M42 108h116l-4 52H46z"></path><path class="bz" data-z="Сонячне сплетіння" tabindex="0" role="button" aria-label="Сонячне сплетіння" d="M46 160h108l-2 26H48z"></path><path class="bz" data-z="Живіт" tabindex="0" role="button" aria-label="Живіт" d="M48 186h104l-2 32H50z"></path><path class="bz" data-z="Низ живота" tabindex="0" role="button" aria-label="Низ живота" d="M50 218h100l1 22H49z"></path><path class="bz" data-z="Таз" tabindex="0" role="button" aria-label="Таз" d="M49 240h102l1 22H48z"></path><path class="bz" data-z="Стегна" tabindex="0" role="button" aria-label="Стегна" d="M48 262h51l-2 68H58zM101 262h51l-10 68h-39z"></path><path class="bz" data-z="Гомілки" tabindex="0" role="button" aria-label="Гомілки" d="M60 350h36l-2 50H68zM104 350h36l-8 50h-26z"></path><path class="bz" data-z="Серце" tabindex="0" role="button" aria-label="Серце" d="M117 121a11 11 0 1 0 0.01 0z"></path><g class="ink"></g></svg><figcaption>Спереду</figcaption></figure>
 <figure><svg class="bsvg" viewBox="0 0 200 426" role="group" aria-label="Тіло ззаду"><path class="bz" data-z="Тім'я" tabindex="0" role="button" aria-label="Тім'я" d="M73 36c0-18 12-29 27-29s27 11 27 29z"></path><path class="bz" data-z="Потилиця" tabindex="0" role="button" aria-label="Потилиця" d="M73 36h54c0 21-12 37-27 37S73 57 73 36z"></path><path class="bz" data-z="Шия" tabindex="0" role="button" aria-label="Шия" d="M89 73h22v19H89z"></path><path class="bz" data-z="Руки" tabindex="0" role="button" aria-label="Руки" d="M40 108h5l5 12-6 50H28zM160 108h-5l-5 12 6 50h16z"></path><path class="bz" data-z="Передпліччя" tabindex="0" role="button" aria-label="Передпліччя" d="M28 170h16l-4 62H24zM172 170h-16l4 62h16z"></path><path class="bz" data-z="Кисті" tabindex="0" role="button" aria-label="Кисті" d="M32 233a11 16 0 1 0 0.01 0z"></path><path class="bz" data-z="Кисті" tabindex="0" role="button" aria-label="Кисті" d="M168 233a11 16 0 1 0 0.01 0z"></path><path class="bz" data-z="Плечі" tabindex="0" role="button" aria-label="Плечі" d="M60 92h80c10 2 17 7 20 16H40c3-9 10-14 20-16z"></path><path class="bz" data-z="Коліна" tabindex="0" role="button" aria-label="Коліна" d="M58 330h39l-1 20H60zM103 330h39l-2 20h-36z"></path><path class="bz" data-z="Стопи" tabindex="0" role="button" aria-label="Стопи" d="M66 402h29v8c0 6-4 10-10 10H60c-5 0-7-5-4-9zM105 402h29l10 9c3 4 1 9-4 9h-25c-6 0-10-4-10-10z"></path><path class="bz" data-z="Лопатки" tabindex="0" role="button" aria-label="Лопатки" d="M42 108h116l-3 42H45z"></path><path class="bz" data-z="Середина спини" tabindex="0" role="button" aria-label="Середина спини" d="M45 150h110l-3 40H48z"></path><path class="bz" data-z="Поперек" tabindex="0" role="button" aria-label="Поперек" d="M48 190h104l-2 38H50z"></path><path class="bz" data-z="Крижі" tabindex="0" role="button" aria-label="Крижі" d="M50 228h100l1 18H49z"></path><path class="bz" data-z="Сідниці" tabindex="0" role="button" aria-label="Сідниці" d="M49 246h102l1 32H48z"></path><path class="bz" data-z="Задня поверхня стегон" tabindex="0" role="button" aria-label="Задня поверхня стегон" d="M48 278h51l-2 52H58zM101 278h51l-10 52h-39z"></path><path class="bz" data-z="Литки" tabindex="0" role="button" aria-label="Литки" d="M60 350h36l-2 50H68zM104 350h36l-8 50h-26z"></path><g class="ink"></g></svg><figcaption>Ззаду</figcaption></figure>
 </div>
+</div><div class="bright">
 <div class="chips" style="justify-content:center;margin-top:10px">
 <button class="chip" id="whole" data-z="Усе тіло">Усе тіло</button>
 <button class="chip" id="nofeel" aria-pressed="false">Не відчуваю тіла</button>
@@ -216,6 +224,7 @@ body.draw .bz{pointer-events:none}
 <details class="zl"><summary>Обрати зону зі списку</summary><div class="chips" id="zlist" style="padding-bottom:14px"></div></details>
 <div id="zpanel"></div>
 <div id="zsum"></div>
+</div></div>
 </section>
 <style>
 .cmpbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
