@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Атлас психопатології · DSM-5-TR · МКХ-10 · МКХ-11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2433; --muted:#5d6577; --paper:#f4f3ee; --card:#fff; --line:#dcd8cc; --line2:#ece9e0;
+  --acc:#2a7a78; --acc-soft:#d5ebe8; --acc-ink:#185553; --grey:#e6e2d7; --hot:#d4573b; --hot-soft:#fbe9e4;
+  --risk:#b4382a; --risk-soft:#fdeeec;
+}
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,.serif{font-family:Literata,Georgia,serif;font-weight:700;letter-spacing:-.01em}
+a{color:var(--acc-ink)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.top{background:var(--ink);color:#f4f3ee;padding:22px 0 18px}
+header.top h1{margin:0;font-size:26px;line-height:1.15}
+header.top .sub{margin-top:6px;color:#c6cad4;font-size:13.5px}
+header.top .sub b{color:#fff;font-weight:600}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .row{display:flex;gap:6px;align-items:center;padding:10px 0;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13.5px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{flex:1 1 160px;min-width:140px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:14px Inter,sans-serif;background:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:12.5px;padding:5px 10px;border-radius:8px;background:var(--grey);color:var(--ink);text-decoration:none;white-space:nowrap}
+.view{display:none;padding:18px 0 60px}
+.view.on{display:block}
+.note-top{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);padding:12px 14px;border-radius:6px;font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 26px}
+.howto div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px}
+.howto b{display:block;font-family:Literata,serif;font-size:15px;margin-bottom:3px}
+.howto .n{color:var(--acc);font:700 12px Inter;letter-spacing:.08em}
+
+/* section map */
+.secmap{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:18px 18px 12px;margin:30px 0 18px;scroll-margin-top:110px}
+.kicker{font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.secmap h2{margin:4px 0 2px;font-size:23px;line-height:1.2}
+.secmap .en{color:var(--muted);font-size:13px;margin-bottom:12px}
+.maprow{display:grid;grid-template-columns:minmax(150px,38%) 1fr 28px;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed var(--line);text-decoration:none;color:inherit}
+.maprow:hover{background:#fafaf7}
+.maprow .nm{font-weight:600;font-size:13px;line-height:1.25}
+.maprow .cd{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.maprow .no{font:600 12px Inter;color:var(--muted);text-align:right}
+.mini{position:relative;height:12px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line2) calc(20% - 1px) 20%)}
+.mini .seg{position:absolute;top:2px;height:8px;background:var(--acc);border-radius:2px}
+.mini .age{font-size:11.5px;color:var(--muted);position:absolute;top:-3px;left:0;white-space:nowrap}
+.mapaxis{display:grid;grid-template-columns:minmax(150px,38%) 1fr 28px;gap:10px}
+.mapaxis .ax{position:relative;height:18px;font-size:10.5px;color:var(--muted)}
+.mapaxis .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.maplegend{font-size:11.5px;color:var(--muted);margin-top:8px}
+
+/* card */
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:20px 18px;margin:0 0 18px;scroll-margin-top:110px}
+.card h2{margin:6px 0 0;font-size:25px;line-height:1.15}
+.card .en{color:var(--muted);font-size:13.5px}
+.codes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.code{border:1.5px solid var(--ink);border-radius:4px;padding:3px 8px;font:600 13px ui-monospace,Menlo,monospace;background:#fff}
+.code small{font:600 10px Inter;letter-spacing:.06em;color:var(--muted);margin-right:5px;text-transform:uppercase}
+.code.c11{border-color:var(--acc);color:var(--acc-ink)}
+.secline{font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:2px solid var(--ink);padding-top:8px;margin-top:10px}
+
+.tl{border:1.5px solid var(--ink);border-radius:3px;padding:6px 10px 10px;margin:12px 0}
+.axis{position:relative;height:30px;border-bottom:1px solid var(--ink);margin:0 4px}
+.axis .tk{position:absolute;bottom:0;width:1px;height:9px;background:var(--ink)}
+.axis .tk.big{height:14px;width:1.5px}
+.axis .lb{position:absolute;top:0;font-size:11px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.rows{margin:6px 4px 0}
+.trow{position:relative;height:30px}
+.trow .bar{position:absolute;top:14px;height:12px;border-radius:2px;background:var(--grey)}
+.trow .bar.main{background:var(--acc)}
+.trow .t{position:absolute;top:0;font-size:11px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.trow .t.main{color:var(--acc-ink)}
+.agebox{border:1.5px solid var(--ink);border-radius:3px;padding:10px 12px;margin:12px 0;font-size:13.5px}
+.agebox b{font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+
+table.q3{width:100%;border-collapse:collapse;margin:12px 0;border:1.5px solid var(--ink)}
+table.q3 th{width:118px;text-align:left;vertical-align:top;font:700 14.5px/1.2 Literata,serif;padding:9px 10px;border:1px solid var(--ink);background:#fbfaf6}
+table.q3 td{padding:9px 10px;border:1px solid var(--ink);font-size:14px;vertical-align:top}
+.big{font:700 20px Literata,serif;color:var(--hot);margin-right:2px}
+h3{font-size:18px;margin:18px 0 6px}
+ul.crit{list-style:none;padding:0;margin:0}
+ul.crit li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+ul.crit li b{font-weight:600}
+ul.crit li i{color:var(--muted);font-size:12.5px;margin-left:4px}
+.spec{font-size:13.5px;margin-top:8px}
+.spec b{font-weight:700}
+.cls{display:grid;gap:8px}
+.cls div{background:#fbfaf6;border:1px solid var(--line);border-radius:4px;padding:9px 11px;font-size:13.5px}
+.cls div b{display:inline-block;font:700 11px Inter;letter-spacing:.06em;padding:2px 6px;border-radius:3px;background:var(--ink);color:#fff;margin-right:6px}
+.cls div.i11 b{background:var(--acc)}
+.cls div.dsm b{background:var(--muted)}
+.callout{margin:12px 0 0;background:var(--hot-soft);border-left:4px solid var(--hot);padding:9px 12px;font-size:13.5px;border-radius:0 4px 4px 0}
+.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.conf a,.conf div.cf{display:block;border:1.5px solid var(--ink);border-radius:3px;padding:10px 11px;text-decoration:none;color:inherit;font-size:13px;background:#fff}
+.conf a:hover{background:#fafaf7}
+.conf .h{font-weight:700;font-size:13.5px;margin-bottom:3px}
+.conf .r{font:11.5px ui-monospace,Menlo,monospace;color:var(--muted);margin-top:6px}
+.tx{margin-top:14px;border-left:4px solid var(--ink);background:#fbfaf6;padding:10px 12px;font-size:13.5px}
+.risk{margin-top:10px;border-left:4px solid var(--risk);background:var(--risk-soft);padding:10px 12px;font-size:13.5px}
+.risk b,.tx b{font-weight:700}
+.foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);margin-top:16px;padding-top:8px}
+.foot a{color:var(--muted)}
+
+/* pairs */
+.pair{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:18px;margin:0 0 16px}
+.pair h2{margin:0 0 6px;font-size:21px}
+.pair .num{font:700 12px Inter;color:var(--muted);margin:10px 0 2px}
+.pair .num span{font:700 21px Literata,serif;color:var(--hot);margin-left:4px}
+.pair p{margin:6px 0;font-size:14px}
+.pair .icd{font-size:13px;color:var(--muted)}
+.pair .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mark{position:absolute;top:-6px;bottom:0;width:3px;background:var(--hot);border-radius:2px}
+.prow{position:relative;height:44px;margin:4px 4px 0}
+.prow .bar{position:absolute;top:16px;height:22px;background:var(--acc-soft);border:1px solid #a9cfca;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;color:var(--acc-ink);overflow:hidden;white-space:nowrap;border-radius:2px}
+
+/* flows */
+.flow{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:18px;margin:0 0 18px;scroll-margin-top:110px}
+.flow h2{margin:4px 0 4px;font-size:22px}
+.flow .intro{font-size:13.5px;color:var(--muted);margin-bottom:10px;border-top:2px solid var(--ink);padding-top:8px}
+.step{display:grid;grid-template-columns:30px 1fr;gap:10px;margin:8px 0}
+.step .sn{border:1.5px solid var(--ink);border-radius:3px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.step .bx{border:1.5px solid var(--ink);border-radius:3px;padding:9px 11px}
+.step .q{font-weight:700;font-size:13.5px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.step .an{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:13px;padding-top:6px}
+.step .an b{font-weight:700}
+.keybox{margin-top:12px;border:2px solid var(--hot);background:var(--hot-soft);padding:10px 12px;border-radius:3px;font-size:13.5px}
+.keybox b{font-family:Literata,serif}
+.flowlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+
+.msegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+.msec{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:14px 15px;border-top:8px solid var(--ink)}
+.msec h2{margin:3px 0 0;font-size:19px}
+.msec .en{color:var(--muted);font-size:12.5px;font-style:italic}
+.msec .mh{font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-ink);margin:10px 0 3px}
+.msec ul{margin:0;padding-left:18px;font-size:13.5px}
+.msec ul li{margin:2px 0}
+.msec ul.ask li{font-style:italic}
+.msec .rec{background:#fbfaf6;border-left:3px solid var(--acc);padding:7px 9px;font-size:13px}
+.msec.wide{margin-bottom:14px}
+.riskcard{border-top-color:var(--risk)}
+.rstep{border-top:1px dashed var(--line);padding:8px 0;font-size:13.5px}
+.rstep b{display:block;font-family:Literata,serif;font-size:15px;margin-bottom:2px}
+.hide{display:none!important}
+.empty{color:var(--muted);padding:20px 0}
+@media (max-width:560px){
+  header.top h1{font-size:22px}
+  .card h2{font-size:22px}
+  table.q3 th{width:92px;font-size:13.5px}
+  .maprow,.mapaxis{grid-template-columns:1fr 24px}
+  .maprow .mini{grid-column:1/2}
+  .mapaxis .sp1{display:none}
+  .mapaxis .ax{grid-column:1/2}
+  .step .an{grid-template-columns:1fr}
+}
+@media print{
+  nav.tabs,.howto,.note-top,.search{display:none}
+  body{background:#fff}
+  .view{display:block!important}
+  .card,.secmap,.pair,.flow{break-inside:avoid;page-break-inside:avoid}
+  .card{break-before:page}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Атлас психопатології</h1>
+  <div class="sub"><b>DSM-5-TR · МКХ-10 · МКХ-11</b> — один діагноз на картку: шкала часу, три ключові запитання, критерії своїми словами, відмінності класифікацій і з чим плутають</div>
+</div></header>
+
+<nav class="tabs"><div class="wrap">
+  <div class="row">
+    <a class="tab" data-v="atlas" href="#atlas">Атлас</a>
+    <a class="tab" data-v="pairs" href="#pairs">Число, яке вирішує</a>
+    <a class="tab" data-v="flows" href="#flows">Блок-схеми</a>
+    <a class="tab" data-v="mse" href="#mse">Психічний статус</a>
+    <input class="search" id="q" type="search" placeholder="Пошук: назва, код F/6…" autocomplete="off">
+  </div>
+  <div class="chips" id="chips"></div>
+</div></nav>
+
+<main class="wrap">
+  <section class="view" id="v-atlas">
+    <div class="note-top">Довідник для навчання, супервізії та маршрутизації клієнтів. Він не замінює повні тексти DSM-5-TR і МКХ: критерії тут переказано своїми словами й скорочено. Діагноз психічного розладу встановлює лікар; фармакотерапію подано лише групами препаратів, без доз.</div>
+    <div class="howto">
+      <div><span class="n">01</span><b>Почніть зі скарги</b>Відкрийте блок-схему (марення, знижений настрій, тривога, травма) і спершу виключіть речовину та медичний стан.</div>
+      <div><span class="n">02</span><b>Три запитання</b>Скільки симптомів? Скільки часу? Що його виключає? Відповіді звужують вибір до однієї картки.</div>
+      <div><span class="n">03</span><b>Звірте класифікації</b>На кожній картці — коди DSM-5-TR, МКХ-10 і МКХ-11 та в чому вони розходяться.</div>
+    </div>
+    <div id="atlas"></div>
+    <div class="empty hide" id="empty">Нічого не знайдено. Спробуйте іншу назву або код.</div>
+  </section>
+  <section class="view" id="v-pairs">
+    <div class="note-top">Пари й трійки діагнозів, у яких симптоми майже однакові — розділяє лише тривалість. Червона позначка на шкалі — число, яке вирішує.</div>
+    <div id="pairs"></div>
+  </section>
+  <section class="view" id="v-flows">
+    <div class="note-top">Блок-схеми за провідною скаргою. Ідіть по кроках згори вниз: перше «Так» дає ймовірний діагноз, і за посиланням відкривається його картка.</div>
+    <div class="flowlist" id="flowlist"></div>
+    <div id="flows"></div>
+  </section>
+  <section class="view" id="v-mse">
+    <div class="note-top">Кишенькові картки для обстеження психічного статусу — у тому порядку, у якому його зазвичай описують: від загального вигляду до ризику. На кожній картці — що спостерігати, що запитати і як записати. Наприкінці — зразок повного запису й аркуш «Що робити, коли є ризик».</div>
+    <div id="mse"></div>
+  </section>
+</main>
+
+<script>
+/* ---------- шкала часу (логарифмічна) ---------- */
+const H=1/24, MIN=0.02, MAX=1100, END=1000;
+const AV=[H/2,H,1,7,30,182,730,MAX], AP=[0,6,22,40,57,74,90,100];
+const pos=v=>{v=Math.min(Math.max(v,AV[0]),MAX);for(let i=1;i<AV.length;i++){if(v<=AV[i]){const f=(Math.log(v)-Math.log(AV[i-1]))/(Math.log(AV[i])-Math.log(AV[i-1]));return AP[i-1]+f*(AP[i]-AP[i-1])}}return 100};
+const TICKS=[[H,"1 год"],[1,"1 день"],[7,"1 тижд."],[30,"1 міс."],[182,"6 міс."],[730,"2 роки"]];
+const MINOR=[3*H,6*H,12*H,2,3,4,14,21,60,91,120,365];
+
+/* ---------- розділи ---------- */
+const SECS={
+ neu:["Нейророзвиткові розлади","Neurodevelopmental Disorders","Нейророзвиткові"],
+ psy:["Розлади шизофренічного спектра та інші психотичні розлади","Schizophrenia Spectrum and Other Psychotic Disorders","Психотичні"],
+ bip:["Біполярні та споріднені розлади","Bipolar and Related Disorders","Біполярні"],
+ dep:["Депресивні розлади","Depressive Disorders","Депресивні"],
+ anx:["Тривожні розлади","Anxiety Disorders","Тривожні"],
+ ocd:["Обсесивно-компульсивні та споріднені розлади","Obsessive-Compulsive and Related Disorders","ОКР-спектр"],
+ tr:["Розлади, пов’язані з травмою та стресом","Trauma- and Stressor-Related Disorders","Травма і стрес"],
+ dis:["Дисоціативні розлади","Dissociative Disorders","Дисоціативні"],
+ som:["Розлад із соматичними симптомами та споріднені розлади","Somatic Symptom and Related Disorders","Соматичні"],
+ eat:["Розлади харчування та харчової поведінки","Feeding and Eating Disorders","Харчова поведінка"],
+ slp:["Розлади сну та неспання","Sleep-Wake Disorders","Сон"],
+ sub:["Розлади, пов’язані з речовинами, та залежності","Substance-Related and Addictive Disorders","Залежності"],
+ ncg:["Нейрокогнітивні розлади","Neurocognitive Disorders","Нейрокогнітивні"],
+ per:["Розлади особистості","Personality Disorders","Особистість"]
+};
+
+/* ---------- діагнози ---------- */
+const DX=[
+/* ===== ПСИХОТИЧНІ ===== */
+{id:"brief",s:"psy",ua:"Короткочасний психотичний розлад",en:"Brief Psychotic Disorder",dsm:"F23",i10:"F23",i11:"6A23",
+ tl:[[1,30,"короткочасний",1],[30,182,"шизофреноформний"],[182,END,"шизофренія"]],
+ n:"Щонайменше 1 з: марення, галюцинації, дезорганізоване мовлення (може бути й грубо дезорганізована чи кататонічна поведінка)",
+ t:"Від <span class=big>1</span> дня до 1 місяця, з повним поверненням до попереднього рівня функціонування",
+ ex:"Депресивний чи біполярний розлад із психотичними симптомами · шизофренія · дія речовини чи інший медичний стан",
+ cr:[["Раптова поява психотичних симптомів","Sudden onset"],["Хоча б один ключовий симптом — марення, галюцинації або дезорганізоване мовлення","Delusions, hallucinations, disorganized speech"],["Епізод триває щонайменше день, але менше місяця","≥1 day, <1 month"],["Зрештою — повне повернення до попереднього рівня","Full return to premorbid level"],["Не є культурно прийнятою реакцією (напр., у межах релігійної практики)","Not culturally sanctioned"]],
+ sp:"З вираженим стресором · без вираженого стресора · з перипартальним початком · з кататонією",
+ c10:"F23 «Гострі та транзиторні психотичні розлади»: гострий початок — до 2 тижнів; підтипи — поліморфний (з симптомами шизофренії чи без), шизофреноподібний, переважно маячний. Якщо симптоми шизофренії тривають понад місяць — діагноз змінюють на F20.",
+ c11:"6A23: початок до 2 тижнів; симптоми швидко змінюються за змістом та інтенсивністю, іноді з дня на день; зазвичай минає протягом 3 місяців. Окремого «шизофреноподібного» варіанта вже немає.",
+ conf:[["schizophreniform","Ті самі симптоми, але від 1 до 6 місяців"],["asd","Флешбеки й дисоціація після травми — без справжнього психозу"],[null,"Психоз, спричинений речовиною","Зв’язок із вживанням або відміною; потрібні анамнез і аналізи","F1x.5"]],
+ tx:"Безпека й медичне обстеження · короткочасно антипсихотики (призначає лікар) · психоосвіта для людини та родини · спостереження за рецидивом",
+ risk:"У гострому психозі оцінюйте ризик суїциду та небезпеки для інших — особливо в післяпологовому періоді."},
+
+{id:"schizophreniform",s:"psy",ua:"Шизофреноформний розлад",en:"Schizophreniform Disorder",dsm:"F20.81",i10:"F20.8 / F23.2",i11:"— (6A20 / 6A23)",
+ tl:[[1,30,"короткочасний"],[30,182,"шизофреноформний",1],[182,END,"шизофренія"]],
+ n:"Як при шизофренії: 2 з 5 симптомів, і хоча б один — марення, галюцинації або дезорганізоване мовлення",
+ t:"Від <span class=big>1</span> до 6 місяців загалом, включно з продромальною та резидуальною фазами",
+ ex:"Те саме, що й при шизофренії: шизоафективний розлад, афективний розлад із психотичними симптомами, речовина, медичний стан",
+ cr:[["Два або більше з п’яти симптомів, щонайменше місяць активної фази","≥2 of 5 for ≥1 month"],["Один із них — марення, галюцинації чи дезорганізоване мовлення","At least one core positive symptom"],["Весь епізод коротший за 6 місяців","Total duration <6 months"],["Зниження функціонування не обов’язкове","Impairment not required"],["Поки людина не одужала, а 6 місяців не минуло, — діагноз «попередній»","Provisional"]],
+ sp:"З добрими прогностичними ознаками · без них · з кататонією",
+ c10:"Окремої рубрики немає. До 1 місяця — F23.2 «гострий шизофреноподібний психотичний розлад»; від 1 місяця — уже F20, бо МКХ-10 вимагає для шизофренії лише місяць.",
+ c11:"Категорії немає: від 1 місяця симптомів ставлять шизофренію 6A20, коротші епізоди — 6A23.",
+ note:"Приблизно третина людей одужує протягом 6 місяців; в інших діагноз змінюють на шизофренію або шизоафективний розлад.",
+ conf:[["schizo","Ті самі симптоми, але 6 місяців і довше"],["brief","Менше місяця й повне одужання"],["bp1","Психоз лише в межах епізодів манії чи депресії"]],
+ tx:"Антипсихотики (лікар) · КПТ при психозі · психоосвіта й робота з родиною · стежити, чи не переходить у шизофренію"},
+
+{id:"schizo",s:"psy",ua:"Шизофренія",en:"Schizophrenia",dsm:"F20.9",i10:"F20",i11:"6A20",
+ tl:[[1,30,"короткочасний"],[30,182,"шизофреноформний"],[182,END,"шизофренія",1]],
+ n:"2 з 5 симптомів, і хоча б один — марення, галюцинації або дезорганізоване мовлення",
+ t:"<span class=big>6</span> місяців загалом, із них щонайменше 1 місяць активних симптомів",
+ ex:"Шизоафективний розлад · депресивний чи біполярний розлад із психотичними симптомами · речовина чи медичний стан · при розладі аутистичного спектра в анамнезі — потрібні виражені марення чи галюцинації",
+ cr:[["Марення","Delusions"],["Галюцинації","Hallucinations"],["Дезорганізоване мовлення — зісковзування, незв’язність","Disorganized speech"],["Грубо дезорганізована або кататонічна поведінка","Disorganized or catatonic behavior"],["Негативні симптоми — збіднений афект, абулія","Negative symptoms"],["Помітне зниження функціонування в роботі, стосунках чи самообслуговуванні","Functional decline"]],
+ sp:"Перший епізод / множинні епізоди · гострий епізод, часткова чи повна ремісія · безперервний перебіг · з кататонією · поточна тяжкість",
+ c10:"F20: достатньо 1 місяця. Потрібен хоча б один дуже чіткий симптом із груп а–г (луна думок, вкладання чи відбирання думок, марення впливу, коментувальні «голоси», химерне стійке марення) або симптоми щонайменше з двох груп д–з. Зберігає підтипи: параноїдна F20.0, гебефренна F20.1, кататонічна F20.2 та інші.",
+ c11:"6A20: щонайменше 1 місяць, 2 і більше симптомів, з них хоча б один з ядра — стійке марення, стійкі галюцинації, розлад мислення, переживання впливу чи контролю. Підтипів немає — натомість описують вираженість симптоматичних доменів. Зниження функціонування не обов’язкове.",
+ conf:[["schizoaff","Великі афективні епізоди займають більшу частину хвороби"],["delus","Лише марення, функціонування відносно збережене"],["bp1","Психоз тільки всередині епізодів манії чи депресії"]],
+ tx:"Антипсихотики (лікар) · КПТ при психозі (CBTp) · сімейні інтервенції · психоосвіта · тренування соціальних навичок і підтримане працевлаштування",
+ risk:"Ризик суїциду підвищений, особливо в перші роки хвороби та одразу після виписки зі стаціонару."},
+
+{id:"schizoaff",s:"psy",ua:"Шизоафективний розлад",en:"Schizoaffective Disorder",dsm:"F25.0 / F25.1",i10:"F25",i11:"6A21",
+ tl:[[14,30,"≥2 тижні психозу без афекту"],[30,END,"шизоафективний",1]],
+ n:"Великий депресивний або маніакальний епізод одночасно з критерієм A шизофренії (2 з 5)",
+ t:"Безперервний період хвороби; марення чи галюцинації — щонайменше <span class=big>2</span> тижні без афективного епізоду; афективні симптоми — більшу частину всієї тривалості",
+ ex:"Речовина чи медичний стан · шизофренія (якщо афективні епізоди короткі) · афективний розлад із психотичними симптомами (якщо психоз лише під час епізодів)",
+ cr:[["Безперервний період, у якому є і психоз, і великий афективний епізод","Concurrent mood episode and Criterion A"],["Щонайменше 2 тижні марення чи галюцинацій без вираженого афективного епізоду","≥2 weeks psychosis without mood episode"],["Афективні епізоди займають більшу частину загальної тривалості хвороби","Mood symptoms for majority of illness"],["Не пояснюється речовиною чи медичним станом","Not due to substance or medical condition"]],
+ sp:"Біполярний тип (F25.0) · депресивний тип (F25.1) · з кататонією · перебіг і тяжкість",
+ c10:"F25: виражені шизофренічні та афективні симптоми в межах одного епізоду — одночасно або з різницею в кілька днів. Підтипи: маніакальний, депресивний, змішаний.",
+ c11:"6A21: виконано вимоги до шизофренії плюс одночасно (або з різницею в кілька днів) — помірний чи тяжкий депресивний, маніакальний або змішаний епізод; щонайменше 1 місяць. Діагноз описує поточний епізод, а не всю історію хвороби, як у DSM.",
+ conf:[["schizo","Афективні епізоди короткі порівняно з усією хворобою"],["bp1","Психоз не виходить за межі афективних епізодів"],["mdd","З психотичними симптомами — без 2 тижнів «чистого» психозу"]],
+ tx:"Антипсихотики, за потреби — нормотиміки чи антидепресанти (лікар) · психоосвіта · КПТ · робота з родиною",
+ risk:"Високий ризик суїциду, особливо в депресивних фазах."},
+
+{id:"delus",s:"psy",ua:"Маячний розлад",en:"Delusional Disorder",dsm:"F22",i10:"F22.0",i11:"6A24",
+ tl:[[30,END,"DSM-5-TR: від 1 місяця",1],[91,END,"МКХ-10 / МКХ-11: від 3 місяців"]],
+ n:"Одне або більше марень; критерій A шизофренії ніколи не виконувався (галюцинації, якщо є, не виражені й пов’язані з темою марення)",
+ t:"Щонайменше <span class=big>1</span> місяць",
+ ex:"Шизофренія · афективний розлад із психотичними симптомами · ОКР чи дисморфічний розлад із відсутньою критичністю · речовина чи медичний стан",
+ cr:[["Стійке марення тривалістю від місяця","Delusions ≥1 month"],["Критерій A шизофренії не виконувався","Criterion A never met"],["Поза темою марення поведінка й функціонування помітно не порушені","Functioning not markedly impaired"],["Афективні епізоди, якщо були, короткі відносно маячного періоду","Mood episodes brief"]],
+ sp:"Тип: еротоманічний · грандіозний · ревнивий · переслідування · соматичний · змішаний · неуточнений; з химерним змістом",
+ c10:"F22.0: марення має тривати щонайменше 3 місяці; стійкі слухові галюцинації чи симптоми шизофренії виключають діагноз.",
+ c11:"6A24: щонайменше 3 місяці; стійких галюцинацій, розладу мислення, переживань впливу та негативних симптомів немає (можливі лише галюцинації, тісно пов’язані з маренням).",
+ conf:[["schizo","Є інші симптоми критерію A, функціонування знижується"],["ocd","Нав’язливості з ритуалами, а не одне стійке переконання"],["bdd","Марення стосується лише вигляду — тоді ставлять дисморфічний розлад зі специфікатором"]],
+ tx:"Альянс без суперечок із маренням · КПТ · антипсихотики (лікар), хоча відповідь часто обмежена",
+ risk:"При ревнивому марені та марені переслідування оцінюйте ризик агресії."},
+
+/* ===== БІПОЛЯРНІ ===== */
+{id:"bp1",s:"bip",ua:"Біполярний розлад I типу",en:"Bipolar I Disorder",dsm:"F31.x",i10:"F30 / F31",i11:"6A60",
+ tl:[[4,7,"гіпоманія"],[7,END,"манія",1]],
+ n:"Піднесений, експансивний або дратівливий настрій + підвищена активність і енергія; 3 з 7 симптомів (4 — якщо настрій лише дратівливий)",
+ t:"Маніакальний епізод — щонайменше <span class=big>1</span> тиждень майже щодня більшу частину дня; будь-яка тривалість, якщо потрібна госпіталізація",
+ ex:"Речовина чи медичний стан · шизоафективний та інші психотичні розлади. Повна манія на тлі антидепресантів, що триває довше за їхню фізіологічну дію, — зараховується",
+ cr:[["Завищена самооцінка або грандіозність","Grandiosity"],["Знижена потреба у сні","Decreased need for sleep"],["Балакучість, тиск мовлення","Pressured speech"],["Скачка ідей, думки «біжать»","Flight of ideas"],["Легке відволікання","Distractibility"],["Посилена цілеспрямована активність або психомоторне збудження","Increased goal-directed activity"],["Ризикована поведінка — витрати, сексуальна, ділова","Risky activities"],["Наслідок: тяжке порушення функціонування, психоз або госпіталізація","Marked impairment"]],
+ sp:"Поточний епізод (маніакальний, гіпоманіакальний, депресивний) · з тривожним дистресом · зі змішаними рисами · зі швидкою зміною циклів · з психотичними симптомами · із сезонним патерном · з перипартальним початком",
+ c10:"Один маніакальний епізод кодують як F30; F31 ставлять лише після щонайменше двох епізодів, один з яких — гіпоманія, манія або змішаний епізод.",
+ c11:"6A60: достатньо одного маніакального або змішаного епізоду. Обов’язкова ознака манії — підвищена активність чи суб’єктивне відчуття енергії; щонайменше тиждень (менше — якщо епізод перервано лікуванням).",
+ conf:[["bp2","Підйоми лише гіпоманіакальні — без тяжкого порушення й психозу"],["schizoaff","Психоз триває ≥2 тижні й поза афективними епізодами"],["bpd","Зміни настрою за години, у відповідь на стосунки"]],
+ tx:"Нормотиміки та атипові антипсихотики (лікар) · обережно з антидепресантами без нормотиміка · психоосвіта · терапія міжособистісних і соціальних ритмів (IPSRT) · сімейно-фокусована терапія · щоденник настрою й режим сну",
+ risk:"Один із найвищих ризиків суїциду серед психічних розладів — особливо в депресивних і змішаних станах."},
+
+{id:"bp2",s:"bip",ua:"Біполярний розлад II типу",en:"Bipolar II Disorder",dsm:"F31.81",i10:"F31.8",i11:"6A61",
+ tl:[[4,7,"гіпоманія ≥4 дні",1],[14,END,"великий депресивний епізод ≥2 тижні"]],
+ n:"Щонайменше один гіпоманіакальний епізод (3 з 7 симптомів манії) і щонайменше один великий депресивний епізод; манії не було ніколи",
+ t:"Гіпоманія — щонайменше <span class=big>4</span> дні поспіль; депресивний епізод — щонайменше 2 тижні",
+ ex:"Будь-коли в житті — манія (тоді це БР I) · шизоафективний та інші психотичні розлади · речовина чи медичний стан",
+ cr:[["Гіпоманія: ті самі симптоми, що й при манії, але слабші","Hypomanic episode"],["Зміна функціонування помітна для інших, але без тяжкого порушення","Observable change, no marked impairment"],["Немає психозу й госпіталізації","No psychosis or hospitalization"],["Великий депресивний епізод зараз або в минулому","Major depressive episode"],["Дистрес чи порушення — переважно через депресію або непередбачуваність","Distress or impairment"]],
+ sp:"Поточний епізод (гіпоманіакальний / депресивний) · інші — як для БР I",
+ c10:"Окремої рубрики немає — кодують як F31.8 «Інші біполярні афективні розлади». Гіпоманія F30.0 — «кілька днів» (у дослідницьких критеріях — щонайменше 4).",
+ c11:"6A61: окремий діагноз — щонайменше один гіпоманіакальний і один депресивний епізод, без манії чи змішаного епізоду. Гіпоманія — «кілька днів».",
+ conf:[["bp1","Був хоча б один повний маніакальний епізод"],["mdd","Гіпоманій не було — завжди уточнюйте анамнез"],["cyclo","Жоден епізод не досягає повних критеріїв"]],
+ tx:"Нормотиміки або окремі атипові антипсихотики (лікар) · обережно з антидепресантами · психоосвіта · IPSRT · КПТ для біполярного розладу",
+ risk:"Ризик суїциду не нижчий, ніж при I типі: депресивні фази довгі й часті."},
+
+{id:"cyclo",s:"bip",ua:"Циклотимія",en:"Cyclothymic Disorder",dsm:"F34.0",i10:"F34.0",i11:"6A62",
+ tl:[[365,730,"діти й підлітки: ≥1 рік"],[730,END,"дорослі: ≥2 роки",1]],
+ n:"Багато періодів гіпоманіакальних і депресивних симптомів, які не досягають критеріїв повного епізоду",
+ t:"<span class=big>2</span> роки (у дітей і підлітків — 1 рік); симптоми щонайменше половину часу, без перерв довше 2 місяців",
+ ex:"Великий депресивний, маніакальний чи гіпоманіакальний епізод у перші 2 роки · шизоафективний та інші психотичні розлади · речовина чи медичний стан",
+ cr:[["Численні періоди підпорогових гіпоманіакальних симптомів","Subthreshold hypomanic symptoms"],["Численні періоди підпорогових депресивних симптомів","Subthreshold depressive symptoms"],["Симптоми щонайменше половину часу","At least half the time"],["Немає безсимптомних періодів понад 2 місяці","No symptom-free period >2 months"],["Критерії повного епізоду не виконувались","Full episode criteria never met"],["Клінічно значущий дистрес або порушення","Distress or impairment"]],
+ sp:"З тривожним дистресом",
+ c10:"F34.0: стійка нестабільність настрою щонайменше 2 роки з численними періодами легкої депресії й легкого підйому; жоден не відповідає критеріям біполярного чи рекурентного депресивного розладу.",
+ c11:"6A62: щонайменше 2 роки; підйоми можуть досягати рівня гіпоманії (але не манії чи змішаного епізоду), депресивні періоди не досягають рівня депресивного епізоду.",
+ conf:[["bp2","Повна гіпоманія ≥4 дні і великий депресивний епізод"],["dysthymia","Лише депресивні симптоми, без підйомів"],["bpd","Коливання за години, у відповідь на стосунки"]],
+ tx:"Психоосвіта, регулярний сон і щоденник настрою · КПТ · нормотиміки (лікар), якщо симптоми порушують функціонування · обережно з антидепресантами"},
+
+/* ===== ДЕПРЕСИВНІ ===== */
+{id:"mdd",s:"dep",ua:"Великий депресивний розлад",en:"Major Depressive Disorder",dsm:"F32.x / F33.x",i10:"F32 / F33",i11:"6A70 / 6A71",
+ tl:[[14,730,"великий депресивний епізод",1],[730,END,"дистимія"]],
+ n:"5 з 9 симптомів, і хоча б один — пригнічений настрій або втрата інтересу й задоволення",
+ t:"<span class=big>2</span> тижні, більшу частину дня, майже щодня",
+ ex:"Будь-коли в житті — манія чи гіпоманія (не через речовину) · шизоафективний та інші психотичні розлади · речовина чи медичний стан",
+ cr:[["Пригнічений настрій","Depressed mood"],["Втрата інтересу чи задоволення — ангедонія","Anhedonia"],["Зміна апетиту або ваги","Appetite / weight change"],["Безсоння або гіперсомнія","Insomnia / hypersomnia"],["Психомоторне збудження чи загальмованість, помітні іншим","Psychomotor change"],["Втома, брак енергії","Fatigue"],["Почуття нікчемності або надмірної провини","Worthlessness / guilt"],["Знижена концентрація, нерішучість","Poor concentration"],["Думки про смерть, суїцидальні думки, план чи спроба","Suicidality"]],
+ sp:"Одиничний / рекурентний · тяжкість · з тривожним дистресом · зі змішаними рисами · з меланхолійними · з атиповими · з психотичними симптомами · з кататонією · з перипартальним початком · із сезонним патерном",
+ c10:"F32 (епізод) / F33 (рекурентний): щонайменше 2 тижні. Три основні симптоми — пригнічений настрій, втрата інтересів, зниження енергії. Легкий: 2 основні + 2 інші; помірний: 2 основні + 3–4 інші; тяжкий: усі 3 основні + щонайменше 4 інші.",
+ c11:"6A70 / 6A71: щонайменше 2 тижні, 5 з 10 симптомів, хоча б один — пригнічений настрій або ангедонія. До переліку додано безнадійність. Окремо існує змішаний депресивно-тривожний розлад 6A73.",
+ conf:[["dysthymia","Легші симптоми, але 2 роки й довше"],["bp2","В анамнезі були гіпоманії"],["adj","Реакція на стресор без повних критеріїв епізоду"],["pgd","Центр — туга за померлим, а не загальна ангедонія"]],
+ tx:"КПТ, поведінкова активація, інтерперсональна терапія · при помірній і тяжкій депресії — антидепресанти, найчастіше СІЗЗС (лікар) · при тяжкому перебігу поєднання ліків і психотерапії ефективніше",
+ risk:"Прямо запитуйте про суїцидальні думки, план і доступ до засобів; при психотичних рисах або тяжкому епізоді — термінове направлення до психіатра."},
+
+{id:"dysthymia",s:"dep",ua:"Стійкий депресивний розлад (дистимія)",en:"Persistent Depressive Disorder",dsm:"F34.1",i10:"F34.1",i11:"6A72",
+ tl:[[14,730,"депресивний епізод"],[730,END,"дистимія ≥2 роки",1]],
+ n:"Пригнічений настрій більшу частину дня, у більшість днів, + 2 з 6 симптомів",
+ t:"<span class=big>2</span> роки (у дітей і підлітків — 1 рік, настрій може бути дратівливим); не більше 2 місяців поспіль без симптомів",
+ ex:"Маніакальний чи гіпоманіакальний епізод · критерії циклотимії · психотичний розлад · речовина чи медичний стан",
+ cr:[["Знижений апетит або переїдання","Poor appetite or overeating"],["Безсоння або гіперсомнія","Insomnia or hypersomnia"],["Брак енергії, втома","Low energy"],["Низька самооцінка","Low self-esteem"],["Погана концентрація, труднощі з рішеннями","Poor concentration"],["Почуття безнадійності","Hopelessness"]],
+ sp:"З чистим дистимічним синдромом · зі стійким великим депресивним епізодом · з інтермітуючими великими епізодами · ранній / пізній початок · з тривожним дистресом",
+ c10:"F34.1: хронічно знижений настрій щонайменше кілька років (у дослідницьких критеріях — 2), який не відповідає критеріям рекурентного депресивного розладу або відповідає рідко. Хронічну «велику» депресію кодують як F33.",
+ c11:"6A72: щонайменше 2 роки; у перші 2 роки не було жодного періоду, що відповідає критеріям депресивного епізоду.",
+ note:"DSM-5 об’єднав колишню дистимію та хронічну велику депресію в один діагноз. У МКХ-10 і МКХ-11 вони залишаються окремими.",
+ conf:[["mdd","Повні критерії епізоду за 2 тижні"],["cyclo","Є ще й періоди підйому"],["adj","Чіткий стресор і тривалість до 6 місяців після нього"]],
+ tx:"КПТ, CBASP (система когнітивно-поведінкового аналізу), інтерперсональна терапія · антидепресанти (лікар) · поєднання ліків і психотерапії ефективніше за кожне окремо",
+ risk:"Хронічний перебіг не означає низький ризик: оцінюйте суїцидальні думки так само, як при великій депресії."},
+
+/* ===== ТРИВОЖНІ ===== */
+{id:"sep",s:"anx",ua:"Сепараційний тривожний розлад",en:"Separation Anxiety Disorder",dsm:"F93.0",i10:"F93.0",i11:"6B05",
+ tl:[[30,182,"діти й підлітки: ≥4 тижні"],[182,END,"дорослі: зазвичай ≥6 місяців",1]],
+ n:"Надмірний для віку страх розлуки з тими, до кого людина прив’язана; 3 з 8 симптомів",
+ t:"Діти й підлітки — щонайменше <span class=big>4</span> тижні; дорослі — зазвичай 6 місяців і довше",
+ ex:"Краще пояснює інший розлад: відмова виходити з дому при РАС, марення при психозі, агорафобія, ГТР, тривога щодо хвороби",
+ cr:[["Сильний дистрес при розлуці чи її очікуванні","Distress at separation"],["Постійний страх, що з близькими станеться лихо","Worry about harm to attachment figures"],["Страх події, яка розлучить (загубитися, викрадення)","Worry about untoward event"],["Відмова виходити з дому, до школи чи на роботу","Reluctance to go out"],["Страх залишатися на самоті","Fear of being alone"],["Відмова спати не поруч із близькою людиною","Reluctance to sleep away"],["Кошмари про розлуку","Nightmares"],["Тілесні скарги при розлуці","Physical complaints"]],
+ c10:"F93.0 — лише в розділі розладів дитячого віку: початок до 6 років, щонайменше 4 тижні (за дослідницькими критеріями). У дорослих діагноз не передбачено.",
+ c11:"6B05: перенесено до тривожних розладів, ставлять у будь-якому віці; щонайменше кілька місяців.",
+ conf:[["agora","Страх ситуацій, а не розлуки з конкретною людиною"],["gad","Тривога з багатьох приводів, не лише про близьких"],["ptsd","Страх розлуки після травматичної події з близькими"]],
+ tx:"КПТ з поступовою експозицією; у дітей — із залученням батьків · СІЗЗС (лікар) — якщо психотерапії недостатньо"},
+
+{id:"phobia",s:"anx",ua:"Специфічна фобія",en:"Specific Phobia",dsm:"F40.2xx",i10:"F40.2",i11:"6B03",
+ tl:[[182,END,"≥6 місяців",1]],
+ n:"Виражений страх конкретного об’єкта чи ситуації, який майже завжди викликає негайну тривогу",
+ t:"<span class=big>6</span> місяців і довше",
+ ex:"Краще пояснює інший розлад: агорафобія, ОКР, ПТСР, соціальна тривога, сепараційна тривога",
+ cr:[["Страх конкретного об’єкта чи ситуації","Marked fear of specific object"],["Контакт майже завжди викликає негайний страх","Immediate fear"],["Активне уникання або переживання з сильною тривогою","Avoided or endured"],["Страх непропорційний реальній небезпеці","Out of proportion"],["Клінічно значущий дистрес або порушення","Distress or impairment"]],
+ sp:"Тварини · природне середовище (висота, вода, гроза) · кров — ін’єкції — травми (можлива непритомність) · ситуаційний (літаки, ліфти) · інший",
+ c10:"F40.2: страх обмежений конкретними ситуаціями й тривога щодо них — головна скарга; мінімальної тривалості не вказано.",
+ c11:"6B03: стійкий надмірний страх певних об’єктів чи ситуацій; щонайменше кілька місяців.",
+ conf:[["agora","Страх кількох ситуацій, звідки важко вибратися"],["ocd","Уникання через нав’язливі думки (напр., про забруднення)"],["ptsd","Страх стимулів, пов’язаних із травмою"]],
+ tx:"Експозиційна терапія — перша лінія, часто достатньо кількох сесій · при страху крові та ін’єкцій — прикладна м’язова напруга · ліки зазвичай не потрібні"},
+
+{id:"social",s:"anx",ua:"Соціальний тривожний розлад",en:"Social Anxiety Disorder",dsm:"F40.10",i10:"F40.1",i11:"6B04",
+ tl:[[182,END,"≥6 місяців",1]],
+ n:"Виражений страх ситуацій, де людину можуть оцінювати (розмова, спостереження, виступ): боїться приниження чи відкидання",
+ t:"<span class=big>6</span> місяців і довше",
+ ex:"Речовина чи медичний стан · краще пояснює інший розлад (панічний, дисморфічний, РАС) · якщо є медичний стан (заїкання, тремор, ожиріння) — страх не пов’язаний із ним або надмірний",
+ cr:[["Страх соціальних ситуацій із можливою оцінкою","Fear of scrutiny"],["Страх, що тривогу помітять і оцінять негативно","Fear of negative evaluation"],["Ситуації майже завжди викликають страх","Almost always provoke fear"],["Уникання або переживання з сильним дистресом","Avoided or endured"],["Страх непропорційний реальній загрозі","Out of proportion"]],
+ sp:"Лише виступи (performance only)",
+ c10:"F40.1 «Соціальні фобії»: тривога обмежена соціальними ситуаціями або переважає в них, з униканням; мінімальної тривалості в клінічних вказівках немає.",
+ c11:"6B04: стійкий страх у соціальних ситуаціях і страх негативної оцінки; щонайменше кілька місяців.",
+ conf:[["agora","Страх, що не вдасться втекти, а не оцінки"],["bdd","Страх через уявний дефект зовнішності"],["gad","Тривога з багатьох приводів, не лише соціальних"]],
+ tx:"КПТ (найефективніша — індивідуальна) · СІЗЗС або СІЗЗСН (лікар) · тренування соціальних навичок за потреби"},
+
+{id:"panic",s:"anx",ua:"Панічний розлад",en:"Panic Disorder",dsm:"F41.0",i10:"F41.0",i11:"6B01",
+ tl:[[H/4,H,"атака: пік за хвилини"],[30,END,"≥1 місяць страху нових атак",1]],
+ n:"Повторювані неочікувані панічні атаки: пік за кілька хвилин, щонайменше 4 з 13 симптомів",
+ t:"Після хоча б однієї атаки — щонайменше <span class=big>1</span> місяць стійкого страху нових атак або дезадаптивної зміни поведінки",
+ ex:"Речовина (кофеїн, стимулятори, відміна) чи медичний стан (гіпертиреоз, аритмія) · атаки краще пояснює інший розлад: соціальна тривога, фобія, ОКР, ПТСР, сепараційна тривога",
+ cr:[["Серцебиття, прискорений пульс","Palpitations"],["Пітливість","Sweating"],["Тремтіння","Trembling"],["Задишка, нестача повітря","Shortness of breath"],["Відчуття задухи","Choking"],["Біль чи дискомфорт у грудях","Chest pain"],["Нудота, дискомфорт у животі","Nausea"],["Запаморочення, нестійкість","Dizziness"],["Озноб або жар","Chills or heat"],["Оніміння, поколювання","Paresthesias"],["Дереалізація чи деперсоналізація","Derealization / depersonalization"],["Страх втратити контроль або «збожеволіти»","Fear of losing control"],["Страх смерті","Fear of dying"]],
+ sp:"Специфікатор «з панічними атаками» можна додати до будь-якого іншого розладу",
+ c10:"F41.0: кілька тяжких атак протягом приблизно 1 місяця, у ситуаціях без об’єктивної загрози, з відносною свободою від тривоги між ними. Якщо є агорафобія, вона вважається основною: F40.01 — агорафобія з панічним розладом.",
+ c11:"6B01: повторювані неочікувані атаки плюс стійке занепокоєння щодо їх повторення чи наслідків або уникання — щонайменше кілька тижнів. Атаки лише на певні тригери кодують як специфікатор до іншого розладу.",
+ conf:[["agora","Головне — уникання ситуацій"],["gad","Постійне занепокоєння без раптових піків"],["ptsd","Атаки на тригери, що нагадують травму"]],
+ tx:"КПТ з інтероцептивною експозицією · СІЗЗС (лікар) · пояснення фізіології атаки й поступова відмова від «захисних» дій"},
+
+{id:"agora",s:"anx",ua:"Агорафобія",en:"Agoraphobia",dsm:"F40.00",i10:"F40.0",i11:"6B02",
+ tl:[[182,END,"≥6 місяців",1]],
+ n:"Страх щонайменше у 2 з 5 типів ситуацій — через думку, що звідти важко втекти чи не буде допомоги",
+ t:"<span class=big>6</span> місяців і довше",
+ ex:"Страх краще пояснює інший розлад (соціальна тривога, фобія, ПТСР, сепараційна тривога) · при медичному стані страх явно надмірний",
+ cr:[["Громадський транспорт","Public transportation"],["Відкриті простори — парковки, ринки, мости","Open spaces"],["Закриті приміщення — магазини, кінотеатри","Enclosed places"],["Черги або натовп","Lines or crowds"],["Перебування поза домом на самоті","Outside home alone"],["Ситуацій уникають, переносять із сильним страхом або лише із супроводом","Avoided or endured"]],
+ c10:"F40.0: страх щонайменше у 2 з 4 ситуацій (натовп, громадські місця, подорож на самоті, подорож далеко від дому) із симптомами тривоги; з панічним розладом — F40.01, без нього — F40.00. Тривалість не вказано.",
+ c11:"6B02: виражений страх кількох ситуацій, з яких важко вибратися або де може не бути допомоги; щонайменше кілька місяців. З панічним розладом ставлять обидва діагнози.",
+ conf:[["panic","Неочікувані атаки в будь-якій ситуації"],["social","Страх оцінки інших, а не неможливості втекти"],["ptsd","Уникання місць, що нагадують травму"]],
+ tx:"КПТ з поступовою експозицією в реальних ситуаціях · СІЗЗС (лікар) · близькі — як підтримка на час вправ, а не постійний «супровід»"},
+
+{id:"gad",s:"anx",ua:"Генералізований тривожний розлад",en:"Generalized Anxiety Disorder",dsm:"F41.1",i10:"F41.1",i11:"6B00",
+ tl:[[1,182,"тимчасове хвилювання"],[182,END,"ГТР ≥6 місяців",1]],
+ n:"Надмірна тривога й занепокоєння з багатьох приводів, які важко контролювати, + 3 з 6 симптомів (у дітей — 1)",
+ t:"<span class=big>6</span> місяців, більшість днів",
+ ex:"Речовина чи медичний стан (напр., гіпертиреоз) · тривогу краще пояснює інший розлад: панічний, соціальна тривога, ОКР, ПТСР, тривога щодо хвороби",
+ cr:[["Неспокій, відчуття «на взводі»","Restlessness"],["Швидка втомлюваність","Easily fatigued"],["Труднощі з концентрацією, «порожнеча в голові»","Difficulty concentrating"],["Дратівливість","Irritability"],["М’язове напруження","Muscle tension"],["Порушення сну","Sleep disturbance"]],
+ c10:"F41.1: за дослідницькими критеріями — щонайменше 6 місяців і 4 з 22 симптомів, з них хоча б один вегетативний (серцебиття, пітливість, тремтіння, сухість у роті). Не ставлять, якщо є панічний, фобічний, обсесивно-компульсивний чи іпохондричний розлад.",
+ c11:"6B00: щонайменше кілька місяців, більшість днів — загальна тривожність або надмірне занепокоєння щодо щоденних подій, плюс додаткові симптоми: напруження, неспокій, вегетативні прояви, порушення сну й концентрації.",
+ conf:[["mdd","Знижений настрій або ангедонія ≥2 тижні, а не лише хвилювання"],["ocd","Нав’язливі небажані думки, зазвичай з ритуалами"],["adj","Тривога через конкретний стресор, минає за 6 місяців"]],
+ tx:"КПТ — перша лінія; також прикладна релаксація · СІЗЗС або СІЗЗСН (лікар) · бензодіазепіни — лише короткочасно через ризик залежності"},
+
+/* ===== ОКР ===== */
+{id:"ocd",s:"ocd",ua:"Обсесивно-компульсивний розлад (ОКР)",en:"Obsessive-Compulsive Disorder",dsm:"F42.2",i10:"F42",i11:"6B20",
+ age:"Мінімальної тривалості немає. Типовий початок — від дитинства до ранньої дорослості (у середньому близько 19 років).",
+ n:"Обсесії, компульсії або і те, й інше",
+ t:"Без мінімальної тривалості: поріг — понад <span class=big>1</span> годину на день або клінічно значущий дистрес чи порушення",
+ ex:"Речовина чи медичний стан · зміст краще пояснює інший розлад: занепокоєння (ГТР), зовнішність (дисморфічний), накопичування, їжа (РХП), провина (депресія)",
+ cr:[["Обсесії: повторювані нав’язливі й небажані думки, потяги чи образи","Obsessions"],["Людина намагається їх ігнорувати, придушити чи нейтралізувати","Attempts to neutralize"],["Компульсії: повторювані дії чи ментальні акти, до яких людина відчуває примус","Compulsions"],["Мета — зменшити тривогу чи запобігти катастрофі; дії надмірні або нереалістичні","Aimed at reducing distress"],["Понад годину на день або значний дистрес","Time-consuming or impairing"]],
+ sp:"З доброю чи задовільною критичністю · з низькою критичністю · з відсутньою критичністю (маячні переконання) · пов’язаний із тиками",
+ c10:"F42, група невротичних розладів: симптоми більшість днів щонайменше 2 тижні поспіль. Підтипи: переважно думки (F42.0), переважно дії (F42.1), змішаний (F42.2).",
+ c11:"6B20, група «обсесивно-компульсивні та споріднені розлади»: мінімальної тривалості немає, поріг — понад годину на день або значний дистрес. Критичність: задовільна чи добра (6B20.0), низька чи відсутня (6B20.1).",
+ conf:[["gad","Хвилювання через реальні щоденні проблеми, без ритуалів"],[null,"Обсесивно-компульсивний розлад особистості","Впорядкованість і перфекціонізм сприймаються як правильні, без нав’язливих думок і ритуалів","F60.5"],["delus","Одне стійке переконання без спроб нейтралізувати"]],
+ tx:"КПТ з експозицією та запобіганням реакції (ERP) · СІЗЗС (часто у вищих дозах), кломіпрамін як альтернатива (лікар) · при недостатній відповіді — посилення антипсихотиком (лікар)"},
+
+{id:"bdd",s:"ocd",ua:"Дисморфічний розлад тіла",en:"Body Dysmorphic Disorder",dsm:"F45.22",i10:"F45.2",i11:"6B21",
+ age:"Мінімальної тривалості немає. Типовий початок — підлітковий вік (найчастіше 12–13 років).",
+ n:"Заклопотаність уявними вадами зовнішності, непомітними або незначними для інших, + повторювані дії чи ментальні акти",
+ t:"Без мінімальної тривалості; поріг — клінічно значущий дистрес чи порушення",
+ ex:"Заклопотаність вагою чи жиром, яка відповідає критеріям розладу харчової поведінки",
+ cr:[["Заклопотаність одним чи кількома уявними дефектами","Preoccupation with perceived flaws"],["Повторювані дії: дзеркало, надмірний догляд, пошук запевнень","Repetitive behaviors"],["Ментальні акти — постійне порівняння себе з іншими","Comparing"],["Клінічно значущий дистрес або порушення","Distress or impairment"]],
+ sp:"З м’язовою дисморфією · критичність (добра / низька / відсутня)",
+ c10:"Окремої рубрики немає: дисморфофобію відносять до іпохондричного розладу F45.2 (група соматоформних); маячний варіант — F22.",
+ c11:"6B21: окремий діагноз у групі обсесивно-компульсивних і споріднених розладів, зі специфікаторами критичності.",
+ conf:[["social","Страх оцінки загалом, не через вигляд"],["ocd","Нав’язливості не стосуються зовнішності"],["delus","Тепер кодують як дисморфічний розлад із відсутньою критичністю"]],
+ tx:"КПТ з експозицією та запобіганням реакції, робота з дзеркалом · СІЗЗС (лікар) · косметичні процедури зазвичай не допомагають і можуть погіршити стан",
+ risk:"Високий ризик суїцидальних думок і спроб — запитуйте прямо."},
+
+{id:"hoard",s:"ocd",ua:"Розлад накопичування",en:"Hoarding Disorder",dsm:"F42.3",i10:"— (немає)",i11:"6B24",
+ age:"Мінімальної тривалості немає. Типовий початок — 11–15 років; з віком посилюється.",
+ n:"Стійкі труднощі з тим, щоб викинути речі, незалежно від їхньої цінності; житло захаращене",
+ t:"Без мінімальної тривалості",
+ ex:"Медичний стан (ураження мозку, синдром Прадера — Віллі) · краще пояснює інший розлад: ОКР, брак енергії при депресії, марення, когнітивні порушення",
+ cr:[["Труднощі з тим, щоб викинути чи віддати речі","Difficulty discarding"],["Відчута потреба зберігати й дистрес при розлученні з речами","Perceived need to save"],["Захаращеність, через яку кімнати не використовують за призначенням","Clutter"],["Дистрес або порушення, зокрема безпеки житла","Distress or impairment"]],
+ sp:"З надмірним придбанням · критичність",
+ c10:"Окремої рубрики немає.",
+ c11:"6B24: окремий діагноз; накопичення через надмірне придбання та/або труднощі з викиданням.",
+ conf:[["ocd","Зберігання через нав’язливі страхи, а не цінність речей"],["mdd","Захаращеність через брак сил, а не потребу зберігати"]],
+ tx:"Спеціалізована КПТ для накопичування (сортування, рішення, експозиція до викидання) · мотиваційне інтерв’ю · ліки — з обмеженими доказами"},
+
+/* ===== ТРАВМА І СТРЕС ===== */
+{id:"asd",s:"tr",ua:"Гострий стресовий розлад",en:"Acute Stress Disorder",dsm:"F43.0",i10:"F43.0",i11:"QE84 (не розлад)",
+ tl:[[H,3,"гостра реакція (МКХ-10)"],[3,30,"гострий стресовий розлад",1],[30,END,"ПТСР"]],
+ n:"Травматична подія + 9 з 14 симптомів у 5 групах: вторгнення, негативний настрій, дисоціація, уникання, збудження",
+ t:"Від <span class=big>3</span> днів до 1 місяця після травми",
+ ex:"Речовина чи медичний стан, зокрема легка черепно-мозкова травма · короткочасний психотичний розлад",
+ cr:[["Вторгнення: нав’язливі спогади, сни, флешбеки, реакція на нагадування","Intrusion"],["Негативний настрій: нездатність відчувати позитивні емоції","Negative mood"],["Дисоціація: змінене відчуття реальності, амнезія частини події","Dissociation"],["Уникання спогадів і нагадувань","Avoidance"],["Збудження: сон, дратівливість, гіперпильність, концентрація, здригання","Arousal"]],
+ c10:"F43.0 «Гостра реакція на стрес»: симптоми починаються протягом години після події й зменшуються за 8 годин (якщо стресор минущий) або за 48 годин (якщо триває).",
+ c11:"QE84 «Гостра стресова реакція» — у розділі чинників, що впливають на здоров’я, а не серед психічних розладів: очікувана реакція на надзвичайну подію, яка зазвичай минає за кілька днів.",
+ note:"Після обстрілів і в ветеранів обов’язково виключайте легку ЧМТ (контузію) — симптоми частково збігаються.",
+ conf:[["ptsd","Ті самі симптоми, але довше 1 місяця"],["adj","Стресор не обов’язково травматичний, повних критеріїв немає"],["brief","Справжній психоз із маренням чи галюцинаціями"]],
+ tx:"Психологічна перша допомога: безпека, сон, підтримка близьких · рання травмафокусована КПТ при вираженому ГСР · одноразовий обов’язковий дебрифінг не рекомендований"},
+
+{id:"ptsd",s:"tr",ua:"Посттравматичний стресовий розлад (ПТСР)",en:"Posttraumatic Stress Disorder",dsm:"F43.10",i10:"F43.1",i11:"6B40",
+ tl:[[3,30,"гострий стресовий"],[30,END,"ПТСР — понад 1 місяць",1],[182,END,"з відстроченим проявом — ≥6 міс. після події"]],
+ n:"Травматична подія + ≥1 вторгнення, ≥1 уникання, ≥2 негативні зміни думок і настрою, ≥2 ознаки збудження",
+ t:"Понад <span class=big>1</span> місяць",
+ ex:"Речовина чи медичний стан, зокрема ЧМТ",
+ cr:[["A. Пряма участь, свідчення, звістка про подію з близькими або повторний вплив деталей (у роботі)","Exposure"],["B. Вторгнення: спогади, кошмари, флешбеки, дистрес і тілесні реакції на нагадування","Intrusion (≥1)"],["C. Уникання думок і почуттів або зовнішніх нагадувань","Avoidance (≥1)"],["D. Негативні зміни: амнезія, негативні переконання, викривлене звинувачення, стійкі негативні емоції, відчуженість, нездатність радіти","Cognitions & mood (≥2)"],["E. Збудження: дратівливість, ризикова поведінка, гіперпильність, здригання, концентрація, сон","Arousal (≥2)"],["Клінічно значущий дистрес або порушення","Distress or impairment"]],
+ sp:"З дисоціативними симптомами (деперсоналізація, дереалізація) · з відстроченим проявом — повні критерії через 6 і більше місяців після події · окремі критерії для дітей до 6 років",
+ c10:"F43.1: зазвичай виникає протягом 6 місяців після події (пізніше — якщо картина типова). Ядро — нав’язливі спогади, флешбеки чи сни; уникання й гіперзбудження типові, але не обов’язкові.",
+ c11:"6B40: вужче визначення — три ядра: повторне переживання в теперішньому (яскраві спогади, флешбеки, кошмари з відчуттям «тут і зараз»), уникання, відчуття поточної загрози (гіперпильність, посилене здригання). Щонайменше кілька тижнів. Неспецифічні симптоми (сон, концентрація, настрій) з критеріїв прибрано.",
+ note:"У ветеранів ПТСР часто поєднується з ЧМТ, хронічним болем, розладом вживання алкоголю й депресією.",
+ conf:[["cptsd","Плюс порушення самоорганізації: емоції, образ себе, стосунки"],["adj","Стресор може бути нетравматичним, специфічних симптомів немає"],["mdd","Без вторгнень і уникання, пов’язаних із подією"]],
+ tx:"Травмафокусована психотерапія — перша лінія: терапія когнітивної переробки (CPT), тривала експозиція (PE), EMDR, травмафокусована КПТ · СІЗЗС або венлафаксин (лікар) · бензодіазепіни не рекомендовані",
+ risk:"Ризик суїциду підвищений, особливо разом із депресією, алкоголем і доступом до зброї — запитуйте прямо."},
+
+{id:"cptsd",s:"tr",ua:"Комплексний ПТСР",en:"Complex PTSD",dsm:"— (немає)",i10:"F62.0 (аналог)",i11:"6B41",
+ tl:[[30,END,"кілька тижнів, як при ПТСР (МКХ-11)",1],[730,END,"F62.0 у МКХ-10: ≥2 роки"]],
+ n:"Усі критерії ПТСР за МКХ-11 + три групи порушень самоорганізації",
+ t:"Як при ПТСР — щонайменше кілька тижнів; зазвичай після тривалої чи повторюваної травми, з якої важко або неможливо втекти",
+ ex:"Речовина чи медичний стан · картину краще пояснює розлад особистості (вирішальний — зв’язок із травмою)",
+ cr:[["Повне ядро ПТСР: повторне переживання, уникання, відчуття поточної загрози","PTSD core"],["Порушення регуляції афекту: сильна реактивність, спалахи гніву, емоційне оніміння, дисоціація під стресом","Affect dysregulation"],["Стійке негативне уявлення про себе: нікчемність, сором, провина, пов’язані з травмою","Negative self-concept"],["Труднощі у стосунках: важко бути близькими, уникання людей","Disturbances in relationships"],["Значне порушення функціонування","Significant impairment"]],
+ cdsm:"Такої категорії немає: ставлять ПТСР (часто з дисоціативним специфікатором) і супутні діагнози.",
+ c10:"Найближче — F62.0 «Стійка зміна особистості після переживання катастрофи»: ворожість і недовіра, відстороненість, порожнеча чи безнадія, постійне відчуття загрози, відчуження; щонайменше 2 роки.",
+ c11:"6B41: окремий діагноз. Типові травми — катування, полон, тривале домашнє чи сексуальне насильство, рабство, геноцид. Для оцінки зручний опитувальник ITQ (International Trauma Questionnaire).",
+ conf:[["ptsd","Немає порушень самоорганізації"],["bpd","Страх покинутості, нестабільний образ себе, самоушкодження; зв’язок із травмою не обов’язковий"],["mdd","Негативний образ себе без травматичного ядра"]],
+ tx:"Травмафокусовані методи (CPT, PE, EMDR) з додатковою роботою над регуляцією емоцій і стосунками · поетапні програми (STAIR + експозиція, DBT-PTSD) · фармакотерапія — як при ПТСР (лікар)",
+ risk:"Самоушкодження й суїцидальні думки трапляються частіше, ніж при ПТСР."},
+
+{id:"adj",s:"tr",ua:"Розлад адаптації",en:"Adjustment Disorder",dsm:"F43.20–F43.25",i10:"F43.2",i11:"6B43",
+ tl:[[1,91,"початок — до 3 місяців після стресора"],[91,182,"минає до 6 міс. після кінця стресора",1]],
+ n:"Емоційні чи поведінкові симптоми у відповідь на ідентифікований стресор; дистрес непропорційний або функціонування порушене",
+ t:"Початок — протягом <span class=big>3</span> місяців від стресора; минає протягом 6 місяців після завершення стресора чи його наслідків",
+ ex:"Відповідає критеріям іншого психічного розладу · загострення наявного розладу · нормальне горе чи розлад тривалого горя",
+ cr:[["Ідентифікований стресор — будь-який, не обов’язково травматичний","Identifiable stressor"],["Дистрес, непропорційний стресору (з урахуванням культури)","Out of proportion"],["Або значне порушення функціонування","Or significant impairment"],["Не відповідає критеріям іншого розладу","Not another disorder"],["Минає протягом 6 місяців після завершення стресора","Resolves within 6 months"]],
+ sp:"З пригніченим настроєм · з тривогою · змішаний тривожно-депресивний · з порушенням поведінки · змішаний з емоціями й поведінкою · неуточнений; гострий (<6 міс.) / стійкий (≥6 міс., якщо стресор триває)",
+ c10:"F43.2: початок зазвичай протягом 1 місяця після стресора; тривалість — не більше 6 місяців, крім тривалої депресивної реакції F43.21 (до 2 років).",
+ c11:"6B43: початок протягом місяця; ядро — заклопотаність стресором (надмірне хвилювання, постійні думки) і труднощі адаптації; зазвичай минає за 6 місяців, якщо стресор не триває.",
+ conf:[["mdd","Виконуються повні критерії епізоду — ставлять його"],["ptsd","Стресор травматичний, є вторгнення й уникання"],["pgd","Після смерті близького: туга понад 12 місяців"]],
+ tx:"Коротка підтримувальна терапія, терапія вирішення проблем, КПТ · відновлення ресурсів і ролей · ліки зазвичай не потрібні (симптоматично — лікар)"},
+
+{id:"pgd",s:"tr",ua:"Розлад тривалого горя",en:"Prolonged Grief Disorder",dsm:"F43.81",i10:"— (немає)",i11:"6B42",
+ tl:[[182,365,"МКХ-11: ≥6 місяців"],[365,END,"DSM-5-TR: ≥12 місяців",1]],
+ n:"Туга за померлим або заклопотаність ним + 3 з 8 симптомів майже щодня",
+ t:"Щонайменше <span class=big>12</span> місяців після смерті близької людини (у дітей і підлітків — 6); симптоми — майже щодня принаймні останній місяць",
+ ex:"Тривалість і тяжкість явно перевищують культурні та релігійні норми · краще пояснює інший розлад (ВДР, ПТСР)",
+ cr:[["Порушення ідентичності — ніби частина себе померла","Identity disruption"],["Виражене невір’я у смерть","Disbelief"],["Уникання нагадувань про те, що людина померла","Avoidance of reminders"],["Інтенсивний емоційний біль — гнів, гіркота, смуток","Intense emotional pain"],["Труднощі з поверненням до життя — друзі, плани, інтереси","Difficulty reintegrating"],["Емоційне оніміння","Emotional numbness"],["Відчуття, що життя безглузде","Meaninglessness"],["Сильна самотність","Intense loneliness"]],
+ c10:"Окремої рубрики немає: ускладнене горе кодують як розлад адаптації F43.2 або іншу реакцію на стрес F43.8.",
+ c11:"6B42: щонайменше 6 місяців після втрати (з урахуванням культурних норм); стійка туга чи заклопотаність померлим разом з інтенсивним емоційним болем.",
+ conf:[["mdd","Загальна ангедонія й нікчемність, не прив’язані до втрати"],["ptsd","При травматичній втраті: страх і флешбеки щодо обставин смерті"],["adj","Втрата менше року тому — розлад адаптації"]],
+ tx:"Терапія тривалого горя (PGDT, complicated grief treatment) · КПТ, орієнтована на горе · антидепресанти не усувають саму тугу (лікар — при супутній депресії)",
+ risk:"Думки «бути разом» із померлим — привід детально оцінити суїцидальний ризик."},
+
+/* ===== ІНШІ ===== */
+{id:"insomnia",s:"slp",ua:"Розлад безсоння",en:"Insomnia Disorder",dsm:"F51.01",i10:"F51.0",i11:"7A00",
+ tl:[[30,91,"МКХ-10: ≥1 місяць"],[91,END,"DSM-5-TR / МКХ-11: ≥3 місяці",1]],
+ n:"Труднощі із засинанням, підтриманням сну чи ранні пробудження + денні наслідки",
+ t:"Щонайменше 3 ночі на тиждень протягом <span class=big>3</span> місяців, попри належні умови для сну",
+ ex:"Інший розлад сну (апное, нарколепсія, циркадний) · дія речовини · супутні психічні чи медичні стани не пояснюють безсоння повністю",
+ cr:[["Труднощі із засинанням","Initiating sleep"],["Часті пробудження, важко заснути знову","Maintaining sleep"],["Ранні пробудження","Early awakening"],["Денні наслідки: втома, концентрація, настрій, робота","Daytime impairment"],["Достатньо можливостей для сну","Adequate opportunity"]],
+ sp:"З психічним розладом · з медичним станом · з іншим розладом сну · епізодичне / стійке / рекурентне",
+ c10:"F51.0 «Неорганічне безсоння»: щонайменше 3 рази на тиждень протягом щонайменше 1 місяця; органічне безсоння — G47.0.",
+ c11:"7A00: окремий розділ «Порушення сну та неспання», поза психічними розладами. Хронічне — кілька разів на тиждень щонайменше 3 місяці; коротше — короткочасне безсоння 7A01.",
+ conf:[["mdd","Безсоння — один із симптомів епізоду"],["gad","Не може заснути через постійне занепокоєння"],["ptsd","Кошмари й нічна гіперпильність"]],
+ tx:"КПТ при безсонні (CBT-I) — перша лінія: обмеження часу в ліжку, контроль стимулів, когнітивна робота, гігієна сну · снодійні — лише короткочасно (лікар)"},
+
+{id:"bpd",s:"per",ua:"Межовий розлад особистості",en:"Borderline Personality Disorder",dsm:"F60.3",i10:"F60.31",i11:"6D10 + 6D11.5",
+ age:"Стійкий патерн із підліткового віку або ранньої дорослості. У людей до 18 років — риси щонайменше 1 рік; за МКХ-11 розлад особистості — щонайменше 2 роки.",
+ n:"5 з 9 ознак нестабільності у стосунках, образі себе, емоціях та імпульсивності",
+ t:"Без мінімальної тривалості — стійкий патерн у різних контекстах із ранньої дорослості",
+ ex:"Риси краще пояснює інший розлад, речовина чи медичний стан",
+ cr:[["Відчайдушні зусилля уникнути реальної чи уявної покинутості","Fear of abandonment"],["Нестабільні інтенсивні стосунки: ідеалізація — знецінення","Unstable relationships"],["Порушення ідентичності, нестабільний образ себе","Identity disturbance"],["Імпульсивність щонайменше у двох самошкідливих сферах","Impulsivity"],["Повторювана суїцидальна поведінка, погрози, самоушкодження","Self-harm"],["Афективна нестабільність — коливання за години","Affective instability"],["Хронічне відчуття порожнечі","Emptiness"],["Неадекватний, сильний гнів","Intense anger"],["Минущі параноїдні ідеї чи дисоціація під стресом","Transient paranoia or dissociation"]],
+ c10:"F60.3 «Емоційно нестійкий розлад особистості» має два типи: імпульсивний (F60.30) і межовий (F60.31).",
+ c11:"Категоріальних типів немає: ставлять розлад особистості 6D10 (легкий, помірний, тяжкий) і за потреби додають рисові домени та специфікатор «межовий патерн» 6D11.5.",
+ conf:[["cptsd","Порушення пов’язані з травмою; менше страху покинутості й самоушкоджень"],["bp2","Зміни настрою тривають дні, а не години"],["cyclo","Коливання не залежать від стосунків"]],
+ tx:"Спеціалізована психотерапія — перша лінія: DBT, терапія на основі менталізації (MBT), схема-терапія, TFP · ліки не лікують сам розлад, лише супутні симптоми (лікар)",
+ risk:"Самоушкодження й суїцидальна поведінка часті: потрібен план безпеки й чітка домовленість, що робити в кризі."},
+
+{id:"aud",s:"sub",ua:"Розлад вживання алкоголю",en:"Alcohol Use Disorder",dsm:"F10.10 / F10.20",i10:"F10.1 / F10.2",i11:"6C40.1 / 6C40.2",
+ tl:[[91,365,"МКХ-11: ≥3 міс. щоденного вживання"],[365,END,"DSM / МКХ: ознаки протягом 12 місяців",1]],
+ n:"2 з 11 ознак; тяжкість: 2–3 — легкий, 4–5 — помірний, 6 і більше — тяжкий",
+ t:"Протягом <span class=big>12</span> місяців",
+ ex:"Інтоксикацію чи відміну без патерну вживання кодують окремо",
+ cr:[["Вживання більше або довше, ніж планувалося","Larger amounts or longer"],["Невдалі спроби зменшити чи контролювати","Unsuccessful efforts to cut down"],["Багато часу на здобуття, вживання й відновлення","Much time spent"],["Сильний потяг (крейвінг)","Craving"],["Невиконання обов’язків на роботі чи вдома","Role failure"],["Вживання попри проблеми у стосунках","Social problems"],["Відмова від важливої діяльності","Activities given up"],["Вживання в небезпечних ситуаціях (за кермом)","Hazardous use"],["Вживання попри фізичні чи психічні проблеми","Use despite problems"],["Толерантність","Tolerance"],["Відміна (абстиненція)","Withdrawal"]],
+ sp:"Рання / стійка ремісія · у контрольованому середовищі · тяжкість",
+ c10:"Два окремі діагнози: шкідливе вживання F10.1 (доведена шкода здоров’ю) і синдром залежності F10.2 — щонайменше 3 з 6 ознак протягом року.",
+ c11:"Шкідливий патерн 6C40.1 і залежність 6C40.2: 2 з 3 центральних ознак — порушений контроль, пріоритет вживання над іншим, фізіологічні ознаки (толерантність, відміна). Зазвичай протягом 12 місяців, або щонайменше 3 місяці при щоденному вживанні.",
+ conf:[["mdd","Чи зберігаються симптоми після кількох тижнів тверезості?"],["ptsd","Алкоголь часто — «самолікування» флешбеків і безсоння"],["gad","Тривога може бути симптомом відміни"]],
+ tx:"Мотиваційне інтерв’ю, КПТ, підхід підкріплення спільнотою (CRA) · ліки для зменшення потягу — налтрексон, акампросат (лікар) · відміна алкоголю — під медичним наглядом через ризик судом і делірію",
+ risk:"Алкоголь значно підвищує ризик суїциду й насильства — особливо разом із ПТСР, депресією та доступом до зброї."},
+/* ===== НЕЙРОРОЗВИТКОВІ ===== */
+{id:"adhd",s:"neu",ua:"Розлад з дефіцитом уваги та гіперактивністю (СДУГ)",en:"Attention-Deficit/Hyperactivity Disorder",dsm:"F90.0 / F90.1 / F90.2",i10:"F90.0",i11:"6A05",
+ tl:[[182,END,"≥6 місяців",1]],
+ n:"≥6 з 9 симптомів неуважності та/або ≥6 з 9 гіперактивності-імпульсивності (з 17 років — достатньо 5)",
+ t:"<span class=big>6</span> місяців і довше; кілька симптомів були до 12 років; прояви щонайменше у двох середовищах (дім, навчання, робота)",
+ ex:"Симптоми лише під час психотичного розладу · краще пояснює інший розлад: депресивний, біполярний, тривожний, дисоціативний, розлад особистості, дія речовини",
+ cr:[["Неуважність до деталей, помилки через недбалість","Careless mistakes"],["Важко утримувати увагу, легко відволікається","Sustained attention, distractibility"],["Ніби не слухає, не доводить справи до кінця","Doesn’t follow through"],["Труднощі з організацією, губить речі, забудькуватий у щоденному","Disorganization, forgetfulness"],["Уникає завдань, що потребують тривалого розумового зусилля","Avoids sustained mental effort"],["Крутиться, не може всидіти; у дорослих — внутрішній неспокій","Fidgeting, restlessness"],["Надмірна балакучість, ніби «заведений»","Driven by a motor"],["Не може дочекатися черги, перебиває, втручається","Impulsivity, interrupting"]],
+ sp:"Переважно неуважний (F90.0) · переважно гіперактивно-імпульсивний (F90.1) · комбінований (F90.2) · у частковій ремісії · тяжкість",
+ c10:"F90.0 «Порушення активності та уваги» (гіперкінетичний розлад): потрібні і неуважність, і гіперактивність; початок до 7 років (дослідницькі критерії), щонайменше 6 місяців. Варіанта «переважно неуважний» немає.",
+ c11:"6A05: щонайменше 6 місяців, початок зазвичай до 12 років; три варіанти, як у DSM: переважно неуважний (6A05.0), переважно гіперактивно-імпульсивний (6A05.1), комбінований (6A05.2). Фіксованої кількості симптомів немає.",
+ conf:[["autism","Соціальні труднощі через відмінності комунікації, а не неуважність"],["bp2","Епізодичні зміни настрою й енергії, а не постійний патерн із дитинства"],["gad","Концентрацію порушує занепокоєння"]],
+ tx:"Психоосвіта · у дітей — тренінг для батьків, підтримка в школі · у дорослих — КПТ для СДУГ, коучинг, зовнішні системи організації · фармакотерапія: стимулятори (метилфенідат) або нестимулятори (атомоксетин) — призначає лікар"},
+
+{id:"autism",s:"neu",ua:"Розлад аутистичного спектра (РАС)",en:"Autism Spectrum Disorder",dsm:"F84.0",i10:"F84.0 / F84.1 / F84.5",i11:"6A02",
+ age:"Мінімальної тривалості немає. Ознаки є з раннього розвитку, але можуть стати помітними пізніше — коли соціальні вимоги перевищують можливості. У дорослих, особливо жінок, їх часто маскують.",
+ n:"Усі 3 ознаки труднощів соціальної комунікації + щонайменше 2 з 4 обмежених, повторюваних патернів поведінки",
+ t:"Без мінімальної тривалості: ознаки з раннього періоду розвитку, стійкі в різних контекстах",
+ ex:"Краще пояснює порушення інтелектуального розвитку чи глобальна затримка розвитку (соціальна комунікація має бути нижчою, ніж очікується для загального рівня)",
+ cr:[["Труднощі соціально-емоційної взаємності — обмін інтересами, емоціями, ведення розмови","Social-emotional reciprocity"],["Відмінності невербальної комунікації — погляд, жести, міміка","Nonverbal communication"],["Труднощі з тим, щоб будувати, підтримувати й розуміти стосунки","Relationships"],["Стереотипні рухи, мовлення чи використання предметів","Stereotyped behavior"],["Потреба в незмінності, рутинах, ритуалах; дистрес від змін","Insistence on sameness"],["Дуже інтенсивні, вузькі інтереси","Restricted interests"],["Сенсорна гіпер- або гіпочутливість","Sensory reactivity"]],
+ sp:"Рівень потрібної підтримки 1–3 окремо для кожної сфери · з порушенням інтелекту чи без · з мовленнєвим порушенням чи без · з кататонією · пов’язаний із генетичним чи медичним станом",
+ c10:"Кілька окремих діагнозів у групі «загальні розлади психологічного розвитку»: дитячий аутизм F84.0 (відхилення до 3 років), атиповий аутизм F84.1, синдром Аспергера F84.5 (без затримки мовлення й інтелекту).",
+ c11:"6A02: один діагноз спектра, як у DSM, з уточненням: чи є порушення інтелектуального розвитку і наскільки порушене функціональне мовлення (6A02.0–6A02.5).",
+ note:"Синдром Аспергера в DSM-5 і МКХ-11 окремо не виділяють — це частина спектра.",
+ conf:[["social","Навички є, заважає страх оцінки"],["ocd","Ритуали спричиняють дистрес, а не дають спокій чи задоволення"],["adhd","Часто поєднуються — можна ставити обидва діагнози"]],
+ tx:"Мета — підтримка й адаптація середовища, а не «лікування аутизму» · ранні поведінкові та розвивальні втручання, логопедія, ерготерапія, навчання батьків · у дорослих — психоосвіта, робота з сенсорним перевантаженням і виснаженням · ліки — лише для супутніх станів (лікар)"},
+
+/* ===== ДИСОЦІАТИВНІ ===== */
+{id:"did",s:"dis",ua:"Дисоціативний розлад ідентичності",en:"Dissociative Identity Disorder",dsm:"F44.81",i10:"F44.81",i11:"6B64",
+ age:"Мінімальної тривалості немає. Зазвичай пов’язаний із тяжкою, повторюваною травмою в дитинстві.",
+ n:"Два або більше окремих станів особистості (у деяких культурах — переживання одержимості) + повторювані провали в пам’яті",
+ t:"Без мінімальної тривалості",
+ ex:"Культурна чи релігійна практика · у дітей — уявні друзі чи гра · речовина (провали під час інтоксикації) чи медичний стан (епілептичні напади)",
+ cr:[["Два чи більше стани особистості з різним відчуттям себе й своєї дієвості","Two or more personality states"],["Зміни в афекті, поведінці, свідомості, пам’яті, сприйнятті — помітні іншим або самій людині","Discontinuity in sense of self"],["Повторювані провали в пам’яті на щоденні події, важливу особисту інформацію чи травматичні епізоди","Recurrent amnesia"],["Клінічно значущий дистрес або порушення","Distress or impairment"]],
+ c10:"F44.81 «Розлад множинної особистості» — у підгрупі «інші дисоціативні (конверсійні) розлади» F44.8; описаний коротко, як рідкісний.",
+ c11:"6B64: окремий діагноз. Додано частковий дисоціативний розлад ідентичності 6B65 — коли інші стани особистості втручаються, але не перебирають повного контролю.",
+ conf:[["ptsd","Дисоціативний специфікатор ПТСР — деперсоналізація без окремих станів особистості"],["bpd","Нестабільний образ себе без провалів пам’яті й окремих станів"],["schizo","«Голоси» сприймаються як зовнішні, є інші психотичні симптоми"]],
+ tx:"Поетапна травмафокусована терапія: безпека й стабілізація → опрацювання травматичних спогадів → інтеграція · ліки — лише для супутніх симптомів (лікар)",
+ risk:"Дуже високий рівень самоушкоджень і суїцидальних спроб — потрібен план безпеки."},
+
+{id:"amnesia",s:"dis",ua:"Дисоціативна амнезія",en:"Dissociative Amnesia",dsm:"F44.0 / F44.1",i10:"F44.0 / F44.1",i11:"6B61",
+ age:"Мінімальної тривалості немає. Провал може охоплювати від хвилин до десятиліть.",
+ n:"Нездатність пригадати важливу автобіографічну інформацію, зазвичай травматичну чи стресову, — це не звичайна забудькуватість",
+ t:"Без мінімальної тривалості",
+ ex:"Речовина (алкогольні провали), неврологічний чи медичний стан (епілепсія, ЧМТ, транзиторна глобальна амнезія) · ДРІ, ПТСР, гострий стресовий, соматичний чи нейрокогнітивний розлад",
+ cr:[["Неможливо пригадати важливу особисту інформацію","Inability to recall autobiographical information"],["Локалізована: конкретний проміжок часу, напр., сама подія","Localized"],["Вибіркова: лише частина подій із того проміжку","Selective"],["Генералізована: уся власна історія, іноді й ідентичність","Generalized"],["Нове засвоюється — на відміну від деменції","New learning preserved"],["Клінічно значущий дистрес або порушення","Distress or impairment"]],
+ sp:"З дисоціативною фугою (F44.1) — цілеспрямована подорож чи блукання з амнезією щодо власної ідентичності",
+ c10:"F44.0: часткова чи повна амнезія щодо недавніх травматичних подій без органічної причини; фуга — окремий діагноз F44.1.",
+ c11:"6B61: дисоціативна амнезія з фугою або без неї — фуга тут підтип, а не окремий розлад.",
+ conf:[["dementia","Порушене засвоєння нового, поступове прогресування"],["ptsd","Неповна пам’ять про травму — один із симптомів ПТСР"],["did","Провали — частина зміни станів особистості"]],
+ tx:"Спершу неврологічне й медичне обстеження · безпека й стабілізація · обережне, поступове відновлення спогадів у межах травмафокусованої психотерапії, без тиску",
+ risk:"Коли спогади раптово повертаються, зростає ризик суїцидальної поведінки."},
+
+{id:"dpd",s:"dis",ua:"Розлад деперсоналізації-дереалізації",en:"Depersonalization/Derealization Disorder",dsm:"F48.1",i10:"F48.1",i11:"6B66",
+ age:"Мінімальної тривалості немає — стійкі або повторювані епізоди. Типовий початок — близько 16 років; після 25 починається рідко.",
+ n:"Стійкі чи повторювані переживання деперсоналізації та/або дереалізації при збереженій критиці",
+ t:"Без мінімальної тривалості: стійкі або повторювані епізоди",
+ ex:"Речовина (канабіс, галюциногени) чи медичний стан (епілепсія) · краще пояснює інший розлад: шизофренія, панічний, ВДР, гострий стресовий, ПТСР, інший дисоціативний",
+ cr:[["Деперсоналізація: відчуття нереальності себе, ніби спостерігаєш збоку, емоційне чи тілесне оніміння","Depersonalization"],["Дереалізація: світ здається нереальним, ніби уві сні, в тумані, за склом","Derealization"],["Критика збережена: людина розуміє, що це відчуття, а не реальність","Reality testing intact"],["Клінічно значущий дистрес або порушення","Distress or impairment"]],
+ c10:"F48.1 — серед «інших невротичних розладів» (поруч із неврастенією), а не в групі дисоціативних F44.",
+ c11:"6B66: перенесено до дисоціативних розладів; критерії близькі до DSM.",
+ conf:[["panic","Деперсоналізація лише під час панічних атак"],["ptsd","Дисоціативний специфікатор ПТСР — після травми, з повними критеріями ПТСР"],["schizo","Критики немає: відчуття стає маячним переконанням"]],
+ tx:"Психоосвіта: стан не означає «божевілля» · КПТ для деперсоналізації — робота з катастрофічними інтерпретаціями й надмірним самоспостереженням, заземлення · доказова база ліків слабка (лікар)"},
+
+/* ===== СОМАТИЧНІ ===== */
+{id:"ssd",s:"som",ua:"Розлад із соматичними симптомами",en:"Somatic Symptom Disorder",dsm:"F45.1",i10:"F45.0 / F45.1",i11:"6C20",
+ tl:[[182,END,"зазвичай понад 6 місяців",1],[730,END,"соматизаційний за МКХ-10: ≥2 роки"]],
+ n:"≥1 тілесний симптом, що турбує, + надмірні думки, почуття чи поведінка щодо нього (хоча б 1 з 3)",
+ t:"Стан зберігається — зазвичай понад <span class=big>6</span> місяців (окремі симптоми можуть змінюватися)",
+ ex:"Медичний діагноз не виключає розладу — важить непропорційність реакції · краще пояснює інший розлад: панічний, ГТР, депресія, тривога щодо хвороби, маячний",
+ cr:[["Один чи кілька тілесних симптомів, що тривожать або порушують життя","Distressing somatic symptoms"],["Непропорційні, стійкі думки про серйозність симптомів","Disproportionate thoughts"],["Постійно висока тривога щодо здоров’я чи симптомів","Persistent health anxiety"],["Надмірні час і зусилля на симптоми чи здоров’я","Excessive time and energy"]],
+ sp:"З переважанням болю · стійкий перебіг · тяжкість: легка (1 з 3 ознак), помірна (2 і більше), тяжка (2 і більше плюс кілька скарг або один дуже тяжкий симптом)",
+ c10:"Найближче — соматизаційний розлад F45.0: численні мінливі симптоми щонайменше 2 роки без достатнього медичного пояснення й постійна відмова прийняти запевнення лікарів; менш виражені випадки — F45.1. Наголос на «медично непоясненості», якої DSM-5 уже не вимагає.",
+ c11:"6C20 «Розлад тілесного дистресу»: симптоми, що турбують, надмірна увага до них, повторні звернення до лікарів; щонайменше кілька місяців. Тяжкість: легкий 6C20.0, помірний 6C20.1, тяжкий 6C20.2.",
+ conf:[["iad","Симптомів немає або вони мінімальні — центр у страху мати хворобу"],["panic","Тілесні симптоми лише під час атак"],["mdd","Тілесні скарги як частина депресивного епізоду"]],
+ tx:"Регулярні заплановані візити до одного лікаря замість звернень «за симптомом» · КПТ з акцентом на функціонуванні, а не на зникненні симптомів · уникати зайвих обстежень · антидепресанти при супутній депресії чи болю (лікар)"},
+
+{id:"iad",s:"som",ua:"Тривожний розлад щодо хвороби",en:"Illness Anxiety Disorder",dsm:"F45.21",i10:"F45.2",i11:"6B23",
+ tl:[[182,END,"≥6 місяців",1]],
+ n:"Заклопотаність тим, що людина має або отримає серйозну хворобу; тілесних симптомів немає або вони легкі",
+ t:"<span class=big>6</span> місяців і довше (хвороба, якої людина боїться, може змінюватися)",
+ ex:"Краще пояснює інший розлад: розлад із соматичними симптомами, панічний, ГТР, дисморфічний, ОКР, маячний соматичного типу",
+ cr:[["Заклопотаність тим, що має чи отримає серйозну хворобу","Preoccupation with illness"],["Симптомів немає або вони легкі; при реальному ризику — заклопотаність явно надмірна","Minimal symptoms"],["Висока тривога щодо здоров’я, легко лякається","High health anxiety"],["Надмірні перевірки (огляд тіла, пошук в інтернеті) або уникання лікарів","Checking or avoidance"]],
+ sp:"Тип, що шукає допомоги · тип, що уникає допомоги",
+ c10:"F45.2 «Іпохондричний розлад»: стійке переконання щонайменше 6 місяців у наявності 1–2 серйозних хвороб і відмова прийняти запевнення лікарів. Сюди ж віднесено дисморфофобію.",
+ c11:"6B23 «Іпохондрія» — у групі обсесивно-компульсивних і споріднених розладів, бо механізм близький до ОКР (перевірки, пошук запевнень); є специфікатори критичності.",
+ note:"DSM-5 розділив колишню іпохондрію на два діагнози: якщо тілесні симптоми виражені — розлад із соматичними симптомами, якщо ні — тривожний розлад щодо хвороби.",
+ conf:[["ssd","Виражені тілесні симптоми, на них і зосереджена увага"],["ocd","Нав’язливості не лише про хвороби"],["gad","Хвилювання про здоров’я — одне з багатьох"]],
+ tx:"КПТ з експозицією, зменшенням перевірок і пошуку запевнень · СІЗЗС (лікар) · домовленість із лікарем про плановий, а не тривожний, режим обстежень"},
+
+{id:"fnd",s:"som",ua:"Функціональний неврологічний розлад (конверсійний)",en:"Functional Neurological Symptom Disorder",dsm:"F44.4–F44.7",i10:"F44.4–F44.7",i11:"6B60",
+ tl:[[1,182,"гострий епізод: менше 6 місяців"],[182,END,"стійкий: 6 місяців і довше",1]],
+ n:"≥1 симптом зміни довільних рухів чи чутливості, несумісний із відомими неврологічними хворобами",
+ t:"Без мінімальної тривалості; гострий епізод — менше 6 місяців, стійкий — <span class=big>6</span> місяців і довше",
+ ex:"Краще пояснює інший медичний чи психічний розлад · свідоме вдавання (симуляція, штучний розлад)",
+ cr:[["Слабкість чи параліч, тремор, порушення ходи, судомоподібні напади, втрата чутливості, зору, мовлення","Motor or sensory symptoms"],["Невролог знаходить позитивні ознаки несумісності (напр., симптом Гувера), а не просто «нічого не знайшов»","Clinical incompatibility"],["Не пояснюється іншим розладом","Not better explained"],["Клінічно значущий дистрес або порушення","Distress or impairment"]],
+ sp:"Тип симптому (слабкість, аномальні рухи, ковтання, мовлення, напади, анестезія, змішаний) · гострий / стійкий · з психологічним стресором чи без",
+ c10:"F44.4–F44.7 «Дисоціативні (конверсійні) розлади»: потрібен зв’язок у часі зі стресовими подіями чи конфліктами — тобто ознаки психологічної причини.",
+ c11:"6B60 «Дисоціативний розлад із неврологічними симптомами» — у групі дисоціативних, з уточненням типу симптому.",
+ note:"DSM-5 прибрав обов’язкову умову психологічного стресора: діагноз ставлять за позитивними неврологічними ознаками.",
+ conf:[["ssd","Симптоми не неврологічні, центр — надмірна стурбованість"],["did","Порушені пам’ять та ідентичність, а не рухи чи чутливість"],[null,"Епілепсія, розсіяний склероз та інші неврологічні хвороби","Потрібне неврологічне обстеження; стани можуть співіснувати","невролог"]],
+ tx:"Ясне пояснення діагнозу: «функціональний» — це справжній розлад роботи нервової системи · фізіотерапія, спеціалізована на функціональних розладах · КПТ; при нападах — психотерапія, орієнтована на напади · мультидисциплінарна команда"},
+
+/* ===== ХАРЧОВА ПОВЕДІНКА ===== */
+{id:"an",s:"eat",ua:"Нервова анорексія",en:"Anorexia Nervosa",dsm:"F50.01x / F50.02x",i10:"F50.0",i11:"6B80",
+ age:"Мінімальної тривалості немає. Типовий початок — підлітковий вік або рання дорослість. Підтип визначають за поведінкою протягом останніх 3 місяців.",
+ n:"Усі 3 ознаки: обмеження їжі зі значно зниженою вагою · страх набрати вагу · порушене сприйняття тіла",
+ t:"Без мінімальної тривалості; підтип — за останні <span class=big>3</span> місяці",
+ ex:"Медичний стан, що пояснює втрату ваги · краще пояснює інший розлад (ВДР; ARFID — без порушення образу тіла)",
+ cr:[["Обмеження енергії, що призводить до значно низької ваги для віку, статі, розвитку","Restriction → significantly low weight"],["Сильний страх набрати вагу або поведінка, що заважає набору, навіть при низькій вазі","Fear of weight gain"],["Порушене сприйняття ваги чи форми тіла, надмірний вплив на самооцінку або заперечення серйозності низької ваги","Body image disturbance"]],
+ sp:"Обмежувальний тип (F50.01x) · тип із переїданням і очищенням (F50.02x) · ремісія · тяжкість за ІМТ у дорослих: легка ≥17, помірна 16–16,99, тяжка 15–15,99, екстремальна <15",
+ c10:"F50.0: ІМТ 17,5 або менше; втрату ваги спричиняє сама людина; спотворений образ тіла; ендокринні порушення (зокрема аменорея). Атипова анорексія — F50.1.",
+ c11:"6B80: значно низька вага — ІМТ нижче 18,5 у дорослих; специфікатори: значно низька вага (ІМТ 14–18,5) і небезпечно низька (менше 14), а також за поведінкою. Аменореї не вимагає.",
+ note:"Аменорею з критеріїв DSM-5 прибрано, тож діагноз однаково ставлять і чоловікам, і людям без менструацій.",
+ conf:[["arfid","Обмеження їжі без страху набрати вагу й без порушення образу тіла"],["bulimia","Вага нормальна або підвищена"],["mdd","Втрата апетиту без страху набрати вагу"]],
+ tx:"Медичний нагляд і відновлення ваги · у підлітків — сімейно-орієнтована терапія (FBT) · у дорослих — КПТ для РХП (CBT-E), MANTRA, SSCM · ліки на саму анорексію діють слабко (лікар)",
+ risk:"Найвища смертність серед психічних розладів — від медичних ускладнень і суїциду. Тривожні ознаки: ІМТ нижче 15, швидка втрата ваги, непритомність, порушення ритму серця, ризик синдрому повторного годування."},
+
+{id:"bulimia",s:"eat",ua:"Нервова булімія",en:"Bulimia Nervosa",dsm:"F50.2",i10:"F50.2",i11:"6B81",
+ tl:[[30,91,"МКХ-11: ≥1 місяць"],[91,END,"DSM-5-TR / МКХ-10: ≥3 місяці",1]],
+ n:"Повторювані епізоди переїдання + неналежна компенсаторна поведінка — у середньому щонайменше раз на тиждень (у МКХ-10 — двічі)",
+ t:"<span class=big>3</span> місяці і довше",
+ ex:"Епізоди лише під час нервової анорексії (тоді це анорексія, тип із переїданням і очищенням)",
+ cr:[["Переїдання: за обмежений час з’їдається явно більше, ніж з’їли б інші","Eating a large amount"],["Відчуття втрати контролю під час епізоду","Loss of control"],["Компенсаторна поведінка: блювання, проносні чи сечогінні, голодування, надмірні тренування","Compensatory behaviors"],["Щонайменше раз на тиждень протягом 3 місяців","≥1/week for 3 months"],["Самооцінка надмірно залежить від форми тіла й ваги","Shape and weight overvalued"]],
+ sp:"Ремісія · тяжкість за частотою компенсаторної поведінки на тиждень: легка 1–3, помірна 4–7, тяжка 8–13, екстремальна 14 і більше",
+ c10:"F50.2: щонайменше 2 епізоди переїдання на тиждень протягом 3 місяців (дослідницькі критерії), невідступна заклопотаність їжею, компенсаторна поведінка, страх ожиріння.",
+ c11:"6B81: часті епізоди переїдання (щонайменше раз на тиждень протягом щонайменше місяця) і компенсаторна поведінка, заклопотаність формою тіла й вагою.",
+ conf:[["bed","Переїдання без регулярної компенсаторної поведінки"],["an","Значно знижена вага"],["mdd","Підвищений апетит як прояв депресії з атиповими рисами"]],
+ tx:"КПТ для розладів харчової поведінки (CBT-E) — перша лінія · керована самодопомога на основі КПТ · у підлітків — сімейна терапія · флуоксетин (лікар)",
+ risk:"Часте блювання й проносні порушують електроліти й ритм серця; суїцидальний ризик підвищений."},
+
+{id:"bed",s:"eat",ua:"Компульсивне переїдання",en:"Binge-Eating Disorder",dsm:"F50.81",i10:"— (немає)",i11:"6B82",
+ tl:[[91,END,"≥3 місяці",1]],
+ n:"Повторювані епізоди переїдання з утратою контролю + 3 з 5 ознак; регулярної компенсаторної поведінки немає",
+ t:"Щонайменше раз на тиждень протягом <span class=big>3</span> місяців",
+ ex:"Регулярна компенсаторна поведінка (тоді це булімія) · епізоди лише під час булімії чи анорексії",
+ cr:[["Їсть значно швидше, ніж зазвичай","Eating rapidly"],["Їсть до неприємного відчуття переповненості","Until uncomfortably full"],["Їсть багато без відчуття голоду","Large amounts when not hungry"],["Їсть на самоті через сором","Eating alone from embarrassment"],["Після — огида, провина або пригніченість","Disgust, guilt, low mood after"],["Виражений дистрес через переїдання","Marked distress"]],
+ sp:"Ремісія · тяжкість за кількістю епізодів на тиждень: легка 1–3, помірна 4–7, тяжка 8–13, екстремальна 14 і більше",
+ c10:"Окремої рубрики немає — випадки кодують як інші чи неуточнені розлади прийому їжі (F50.8 / F50.9).",
+ c11:"6B82: часті епізоди переїдання (щонайменше раз на тиждень протягом кількох місяців) із втратою контролю й вираженим дистресом, без регулярної компенсаторної поведінки.",
+ conf:[["bulimia","Є регулярна компенсаторна поведінка"],["mdd","Підвищений апетит без епізодів утрати контролю"],[null,"Ожиріння","Не психічний розлад; переїдання з утратою контролю може й не бути","E66"]],
+ tx:"КПТ (зокрема керована самодопомога) — перша лінія · інтерперсональна терапія, DBT · медикаментозні варіанти — за рішенням лікаря"},
+
+{id:"arfid",s:"eat",ua:"Уникаючий/обмежувальний розлад прийому їжі (ARFID)",en:"Avoidant/Restrictive Food Intake Disorder",dsm:"F50.82",i10:"— (F50.8 / F98.2)",i11:"6B83",
+ age:"Мінімальної тривалості немає. Найчастіше починається в ранньому дитинстві, але трапляється в будь-якому віці.",
+ n:"Уникання або обмеження їжі, що дає хоча б 1 з 4 наслідків; страху набрати вагу немає",
+ t:"Без мінімальної тривалості",
+ ex:"Брак доступної їжі чи культурна практика (піст) · анорексія чи булімія (тут немає порушеного образу тіла) · медичний стан чи інший розлад, якщо порушення харчування не надмірне для них",
+ cr:[["Брак інтересу до їжі чи самого процесу їди","Lack of interest in eating"],["Уникання через сенсорні властивості — текстура, запах, колір","Sensory characteristics"],["Страх неприємних наслідків — удавитися, вирвати","Fear of aversive consequences"],["Наслідки: значна втрата ваги чи затримка росту, дефіцит поживних речовин, залежність від сумішей або зонда, порушення соціального життя","Weight loss, deficiency, supplements, psychosocial interference"]],
+ c10:"Окремої рубрики немає: у дітей — розлад харчування в дитячому віці F98.2, у дорослих — інші розлади прийому їжі F50.8.",
+ c11:"6B83: окремий діагноз, у будь-якому віці; критерії близькі до DSM.",
+ conf:[["an","Є страх набрати вагу й порушений образ тіла"],["autism","Сенсорна вибірковість у межах РАС — ставлять обидва, якщо харчування порушене надмірно"],["ocd","Уникання їжі через нав’язливі страхи забруднення"]],
+ tx:"КПТ для ARFID (CBT-AR) з поступовою експозицією до нової їжі · у дітей — сімейні втручання · робота з дієтологом і педіатром · медичний нагляд при втраті ваги"},
+
+/* ===== НЕЙРОКОГНІТИВНІ ===== */
+{id:"delirium",s:"ncg",ua:"Делірій",en:"Delirium",dsm:"F05 (за причиною)",i10:"F05 / F10.4",i11:"6D70",
+ tl:[[H,7,"розвивається за години — кілька днів",1],[30,END,"стійкий делірій: тижні — місяці"]],
+ n:"Порушення уваги й усвідомлення + ще одне когнітивне порушення (пам’ять, орієнтування, мовлення, сприйняття)",
+ t:"Розвивається за короткий час — від <span class=big>годин</span> до кількох днів — і коливається протягом доби",
+ ex:"Краще пояснює наявний нейрокогнітивний розлад · виникає на тлі коми · немає ознак фізіологічної причини (речовина, відміна, медичний стан)",
+ cr:[["Порушення уваги: важко зосередитися, утримати й переключити увагу","Disturbance in attention"],["Порушене усвідомлення — орієнтування в довкіллі","Reduced awareness"],["Гострий початок, зміна порівняно з вихідним станом","Acute onset"],["Коливання протягом дня, часто гірше ввечері й уночі","Fluctuating course"],["Додаткове когнітивне порушення — пам’ять, дезорієнтація, мовлення, галюцинації","Additional cognitive disturbance"],["Є медична причина: хвороба, інтоксикація, відміна, ліки","Physiological cause"]],
+ sp:"За причиною (інтоксикація, відміна, ліки, медичний стан, кілька причин) · гострий / стійкий · гіперактивний · гіпоактивний · змішаний рівень активності",
+ c10:"F05 — делірій, не спричинений алкоголем чи речовинами; алкогольний делірій (біла гарячка) — F10.4. Порушення свідомості й уваги, когніції, психомоторики, сну, емоцій; швидкий початок, коливання, тривалість менше 6 місяців.",
+ c11:"6D70: порушення уваги, орієнтування й усвідомлення, що розвивається за короткий час і коливається; кодують разом із причиною.",
+ note:"Гіпоактивний делірій (сонливість, загальмованість) легко сплутати з депресією — він трапляється часто й небезпечніший за «буйний».",
+ conf:[["dementia","Повільний початок, увага довго збережена; делірій може накластися на деменцію"],["mdd","Апатія без порушення уваги й коливань протягом дня"],["brief","Психоз при ясній свідомості"]],
+ tx:"Медична невідкладність: знайти й усунути причину (інфекція, ліки, відміна алкоголю, зневоднення) · орієнтування, присутність близьких, окуляри й слухові апарати, режим сну · бензодіазепіни — лише при відміні алкоголю, антипсихотики — тільки при небезпечному збудженні (лікар)",
+ risk:"Високий ризик смерті та ускладнень: людину з підозрою на делірій невідкладно направляють до лікаря."},
+
+{id:"dementia",s:"ncg",ua:"Великий нейрокогнітивний розлад (деменція)",en:"Major Neurocognitive Disorder",dsm:"F01–F03 (+ код причини)",i10:"F00–F03",i11:"6D80–6D86",
+ tl:[[182,END,"МКХ-10: ≥6 місяців для впевненого діагнозу",1]],
+ n:"Значне зниження порівняно з попереднім рівнем щонайменше в 1 з 6 когнітивних сфер (у МКХ-11 — у 2 і більше), через яке людина втрачає самостійність у повсякденних справах",
+ t:"У DSM мінімальної тривалості немає — зниження поступове; у МКХ-10 — щонайменше <span class=big>6</span> місяців",
+ ex:"Порушення лише під час делірію · краще пояснює інший психічний розлад (ВДР, шизофренія)",
+ cr:[["Складна увага","Complex attention"],["Виконавчі функції — планування, рішення, гнучкість","Executive function"],["Навчання й пам’ять","Learning and memory"],["Мовлення","Language"],["Перцептивно-моторні функції","Perceptual-motor"],["Соціальне пізнання — поведінка, емпатія","Social cognition"],["Підтвердження: скарги людини чи близьких + об’єктивне тестування","Concern + objective impairment"],["Порушено самостійність у складних справах — гроші, ліки","Interferes with independence"]],
+ sp:"За причиною: хвороба Альцгеймера, судинна, з тільцями Леві, лобово-скронева, ЧМТ, речовини, хвороба Паркінсона та інші · з поведінковими порушеннями чи без · тяжкість: легка, помірна, тяжка",
+ c10:"F00–F03 (при хворобі Альцгеймера, судинна, при інших хворобах, неуточнена): обов’язкове зниження пам’яті й мислення, що порушує повсякденне життя, щонайменше 6 місяців.",
+ c11:"6D80–6D86: виражене зниження у двох і більше когнітивних сферах порівняно з попереднім рівнем; пам’ять не обов’язкова; кодують разом із причиною (Альцгеймер 6D80, судинна 6D81, з тільцями Леві 6D82, лобово-скронева 6D83…).",
+ note:"Легкий нейрокогнітивний розлад (DSM): помірне зниження, але самостійність збережена — часто перший етап.",
+ conf:[["delirium","Раптовий початок, коливання уваги протягом дня"],["mdd","Депресія з когнітивними скаргами: після лікування настрою пам’ять покращується"],["amnesia","Втрачено автобіографічні спогади, але нове засвоюється"]],
+ tx:"Медичне обстеження на оборотні причини (вітамін B12, щитоподібна залоза, депресія, ліки) · інгібітори холінестерази, мемантин (лікар) · когнітивна стимуляція, фізична активність · підтримка й навчання родини, безпека вдома, завчасне планування",
+ risk:"Оцінюйте безпеку: водіння, газ і вогонь, блукання, ризик жорстокого поводження чи нехтування, виснаження тих, хто доглядає."}
+,
+/* ===== РОЗЛАДИ ОСОБИСТОСТІ ===== */
+{id:"paranoid",s:"per",ua:"Параноїдний розлад особистості",en:"Paranoid Personality Disorder",dsm:"F60.0",i10:"F60.0",i11:"6D10 + 6D11.0/.2",
+ age:"Стійкий патерн із ранньої дорослості, у різних контекстах. Кластер A — «дивні, ексцентричні».",
+ n:"4 з 7 ознак загальної недовіри й підозріливості — мотиви інших сприймаються як ворожі",
+ t:"Без мінімальної тривалості — стійкий патерн із ранньої дорослості",
+ ex:"Лише під час шизофренії, біполярного чи депресивного розладу з психотичними симптомами або іншого психотичного розладу · медичний стан",
+ cr:[["Підозрює без підстав, що інші його використовують, шкодять чи обманюють","Suspects exploitation"],["Заклопотаний сумнівами щодо вірності друзів і колег","Doubts loyalty"],["Неохоче довіряється — боїться, що інформацію використають проти нього","Reluctant to confide"],["Бачить приховані образливі чи загрозливі смисли в невинних словах","Reads hidden meanings"],["Довго тримає образи, не прощає","Bears grudges"],["Сприймає випади проти себе, яких інші не бачать, і швидко реагує гнівом","Perceives attacks"],["Безпідставно підозрює партнера в невірності","Suspicions of infidelity"]],
+ c10:"F60.0: надмірна чутливість до невдач і відмов, злопам’ятність, підозріливість, войовничий наполегливий захист своїх прав, ревнощі, завищена значущість себе. Загальні критерії розладу особистості — стійкий патерн із дитинства чи юності.",
+ c11:"Окремого типу немає: розлад особистості 6D10 (легкий, помірний, тяжкий) щонайменше 2 роки + рисові домени, найчастіше негативна афективність (6D11.0) і дисоціальність (6D11.2).",
+ conf:[["delus","Стійке марення, а не загальна недовіра"],["schizotypal","Плюс дивне мислення, незвичні переживання, ексцентричність"],["ptsd","Відчуття загрози після травми, з вторгненнями й униканням"]],
+ tx:"Підтримувальна психотерапія з наголосом на передбачуваності й прозорості · КПТ для підозріливих переконань · не сперечатися з недовірою, а пояснювати свої дії · ліки — для супутніх симптомів (лікар)"},
+
+{id:"schizoid",s:"per",ua:"Шизоїдний розлад особистості",en:"Schizoid Personality Disorder",dsm:"F60.1",i10:"F60.1",i11:"6D10 + 6D11.1",
+ age:"Стійкий патерн із ранньої дорослості. Кластер A.",
+ n:"4 з 7 ознак відстороненості від стосунків і обмеженого вираження емоцій",
+ t:"Без мінімальної тривалості — стійкий патерн із ранньої дорослості",
+ ex:"Лише під час психотичного розладу, біполярного чи депресивного з психотичними симптомами · розлад аутистичного спектра · медичний стан",
+ cr:[["Не прагне близьких стосунків і не отримує від них задоволення, зокрема в сім’ї","Neither desires nor enjoys relationships"],["Майже завжди обирає самотні заняття","Solitary activities"],["Мало цікавиться сексуальним досвідом з іншими","Little interest in sex"],["Задоволення приносять мало занять або жодні","Few pleasurable activities"],["Немає близьких друзів, окрім родичів першого ступеня","No close friends"],["Байдужий до похвали чи критики","Indifferent to praise or criticism"],["Емоційна холодність, відстороненість, сплощений афект","Emotional coldness"]],
+ c10:"F60.1: емоційна холодність, мало занять приносять задоволення, байдужість до похвали й критики, перевага усамітнення, брак близьких друзів, нечутливість до соціальних норм.",
+ c11:"Розлад особистості 6D10 + домен відстороненості (6D11.1) — соціальна та емоційна дистанція.",
+ conf:[["avoidant","Хоче близькості, але уникає через страх відкидання"],["autism","Відмінності комунікації та стереотипні інтереси з раннього розвитку"],["schizo","Негативні симптоми разом із психозом"]],
+ tx:"Людина рідко звертається сама — частіше через депресію чи тиск близьких · підтримувальна терапія з повагою до потреби в дистанції · поступове соціальне залучення без тиску"},
+
+{id:"schizotypal",s:"per",ua:"Шизотиповий розлад особистості",en:"Schizotypal Personality Disorder",dsm:"F21",i10:"F21",i11:"6A22",
+ tl:[[730,END,"МКХ-10 / МКХ-11: ≥2 роки",1]],
+ n:"5 з 9 ознак: дискомфорт у близьких стосунках, викривлення сприйняття й мислення, ексцентричність",
+ t:"Без мінімальної тривалості в DSM — стійкий патерн із ранньої дорослості; у МКХ — щонайменше <span class=big>2</span> роки",
+ ex:"Лише під час шизофренії, біполярного чи депресивного розладу з психотичними симптомами, іншого психотичного розладу чи розладу аутистичного спектра",
+ cr:[["Ідеї відношення — без маячної переконаності","Ideas of reference"],["Дивні переконання, магічне мислення, що не відповідають культурі","Odd beliefs, magical thinking"],["Незвичні перцептивні переживання, тілесні ілюзії","Unusual perceptual experiences"],["Дивне мислення й мовлення — розпливчасте, метафоричне, надмірно деталізоване","Odd thinking and speech"],["Підозріливість, параноїдні ідеї","Suspiciousness"],["Неадекватний чи обмежений афект","Inappropriate or constricted affect"],["Дивна, ексцентрична поведінка чи зовнішність","Eccentric behavior"],["Немає близьких друзів, окрім родичів","Lack of close friends"],["Виражена соціальна тривога, яка не зменшується зі знайомством, — через параноїдні страхи","Excessive social anxiety"]],
+ c10:"F21 «Шизотиповий розлад» — не серед розладів особистості, а в групі шизофренії (F20–F29): 3–4 ознаки щонайменше 2 роки, без чітких симптомів шизофренії.",
+ c11:"6A22 — так само в групі шизофренії та інших первинних психотичних розладів; щонайменше 2 роки.",
+ note:"DSM-5-TR описує шизотиповий розлад двічі: серед розладів особистості й у спектрі шизофренії.",
+ conf:[["schizo","Справжні марення й галюцинації"],["schizoid","Без дивних переконань і незвичних переживань"],["paranoid","Недовіра без ексцентричності й магічного мислення"]],
+ tx:"Підтримувальна психотерапія, КПТ, тренування соціальних навичок · за підпорогових психотичних симптомів — антипсихотики в низьких дозах (лікар) · спостереження за ризиком переходу в психоз"},
+
+{id:"antisocial",s:"per",ua:"Антисоціальний розлад особистості",en:"Antisocial Personality Disorder",dsm:"F60.2",i10:"F60.2",i11:"6D10 + 6D11.2/.3",
+ age:"Діагноз — з 18 років; патерн з 15 років, а до 15 — ознаки розладу поведінки. Кластер B — «драматичні, емоційні».",
+ n:"3 з 7 ознак зневаги до прав інших і їх порушення з 15 років",
+ t:"Без мінімальної тривалості; вік щонайменше <span class=big>18</span>, розлад поведінки — до 15 років",
+ ex:"Антисоціальна поведінка лише під час шизофренії чи біполярного розладу",
+ cr:[["Порушення законів, повторювані дії, за які можуть затримати","Failure to conform to laws"],["Брехливість, обман заради вигоди чи задоволення","Deceitfulness"],["Імпульсивність, нездатність планувати","Impulsivity"],["Дратівливість і агресивність, бійки","Irritability, aggressiveness"],["Безрозсудна зневага до власної та чужої безпеки","Reckless disregard for safety"],["Постійна безвідповідальність у роботі чи фінансах","Irresponsibility"],["Відсутність каяття, раціоналізація заподіяної шкоди","Lack of remorse"]],
+ c10:"F60.2 «Дисоціальний розлад особистості»: 3 з 6 ознак — байдужість до почуттів інших, безвідповідальність, нездатність підтримувати стосунки, низький поріг агресії, брак провини, схильність звинувачувати інших.",
+ c11:"Розлад особистості 6D10 + домени дисоціальності (6D11.2) і розгальмованості (6D11.3).",
+ conf:[["aud","Порушення лише під час вживання чи для здобуття речовини"],["bpd","Імпульсивність і гнів через страх покинутості, є емоційний біль"],["bp1","Порушення поведінки лише в маніакальних епізодах"]],
+ tx:"Доказова база обмежена · лікування супутніх розладів вживання речовин · структуровані програми, MBT для антисоціального РО, КПТ, орієнтована на агресію · у роботі — чіткі межі й безпека фахівця",
+ risk:"Оцінюйте ризик насильства, а також суїциду — він теж підвищений."},
+
+{id:"histrionic",s:"per",ua:"Гістріонний розлад особистості",en:"Histrionic Personality Disorder",dsm:"F60.4",i10:"F60.4",i11:"6D10 + 6D11.0/.3",
+ age:"Стійкий патерн із ранньої дорослості. Кластер B.",
+ n:"5 з 8 ознак надмірної емоційності й пошуку уваги",
+ t:"Без мінімальної тривалості — стійкий патерн із ранньої дорослості",
+ ex:"Краще пояснює інший розлад особистості, речовина чи медичний стан",
+ cr:[["Дискомфорт, коли не в центрі уваги","Uncomfortable when not the center of attention"],["Недоречно спокуслива чи провокативна поведінка","Inappropriately seductive"],["Швидкозмінні, поверхові емоції","Shallow, shifting emotions"],["Використовує зовнішність, щоб привернути увагу","Uses appearance"],["Мовлення яскраве, але бідне на деталі","Impressionistic speech"],["Театральність, драматизація","Theatricality"],["Навіюваність","Suggestibility"],["Вважає стосунки ближчими, ніж вони є","Overestimates intimacy"]],
+ c10:"F60.4: театральність, навіюваність, поверхова лабільна афективність, пошук захоплень і уваги, недоречна спокусливість, надмірна заклопотаність фізичною привабливістю.",
+ c11:"Розлад особистості 6D10 + переважно домени негативної афективності (6D11.0) і розгальмованості (6D11.3).",
+ conf:[["bpd","Плюс самоушкодження, порожнеча, страх покинутості"],["narcissistic","Потреба в захопленні саме власною величчю"],["ssd","Драматизація стосується тілесних симптомів"]],
+ tx:"Психодинамічна терапія, схема-терапія · КПТ для емоційної регуляції · чіткі межі в терапевтичних стосунках"},
+
+{id:"narcissistic",s:"per",ua:"Нарцисичний розлад особистості",en:"Narcissistic Personality Disorder",dsm:"F60.81",i10:"F60.8",i11:"6D10 + 6D11.2/.0",
+ age:"Стійкий патерн із ранньої дорослості. Кластер B.",
+ n:"5 з 9 ознак грандіозності (у фантазіях чи поведінці), потреби в захопленні й браку емпатії",
+ t:"Без мінімальної тривалості — стійкий патерн із ранньої дорослості",
+ ex:"Грандіозність лише під час маніакального чи гіпоманіакального епізоду · дія речовини",
+ cr:[["Грандіозне відчуття власної значущості","Grandiose self-importance"],["Фантазії про безмежний успіх, владу, красу, ідеальне кохання","Fantasies of unlimited success"],["Віра у власну особливість — розуміти його можуть лише «особливі»","Believes he is special"],["Потреба в надмірному захопленні","Requires excessive admiration"],["Відчуття права на особливе ставлення","Entitlement"],["Використовує інших для власних цілей","Interpersonally exploitative"],["Брак емпатії","Lacks empathy"],["Заздрість або переконання, що заздрять йому","Envious"],["Зарозумілість, пиха","Arrogance"]],
+ c10:"Окремої рубрики немає — кодують як F60.8 «Інші специфічні розлади особистості».",
+ c11:"Розлад особистості 6D10 + переважно домен дисоціальності (6D11.2: егоцентризм, брак емпатії), часто й негативна афективність (6D11.0) — вразлива самооцінка.",
+ note:"Є «вразливий» варіант: зовні сором’язливість і чутливість до критики, всередині — ті самі грандіозні очікування.",
+ conf:[["bp1","Грандіозність лише в епізодах підйому"],["antisocial","Головне — порушення правил і прав інших, імпульсивність"],["histrionic","Шукає будь-якої уваги, а не захоплення своєю величчю"]],
+ tx:"Терапія, фокусована на перенесенні (TFP), схема-терапія, MBT · терапевтичний альянс крихкий: важлива прозорість і робота з розривами",
+ risk:"Після приниження, втрати статусу чи відкидання можливі гнів і суїцидальна криза — оцінюйте ризик."},
+
+{id:"avoidant",s:"per",ua:"Тривожний (уникаючий) розлад особистості",en:"Avoidant Personality Disorder",dsm:"F60.6",i10:"F60.6",i11:"6D10 + 6D11.0/.1",
+ age:"Стійкий патерн із ранньої дорослості. Кластер C — «тривожні, боязкі».",
+ n:"4 з 7 ознак соціальної загальмованості, почуття неповноцінності й надчутливості до негативної оцінки",
+ t:"Без мінімальної тривалості — стійкий патерн із ранньої дорослості",
+ ex:"Краще пояснює інший розлад (соціальна тривога часто поєднується — можна ставити обидва), речовина чи медичний стан",
+ cr:[["Уникає роботи з міжособистісними контактами через страх критики чи відкидання","Avoids occupational contact"],["Не вступає в стосунки, поки не впевнений, що його приймуть","Unwilling unless certain of being liked"],["Стриманий у близьких стосунках через страх сорому чи насмішок","Restraint in intimacy"],["Заклопотаний тим, що його критикуватимуть чи відкинуть","Preoccupied with criticism"],["Загальмований у нових знайомствах через почуття неспроможності","Inhibited in new situations"],["Вважає себе соціально невправним, непривабливим, гіршим за інших","Views self as inferior"],["Уникає ризику й нового через страх збентеження","Reluctant to take risks"]],
+ c10:"F60.6 «Тривожний (уникаючий) розлад особистості»: постійна напруга й побоювання, почуття неповноцінності, заклопотаність критикою, небажання вступати в стосунки без гарантії прийняття, обмежений спосіб життя заради безпеки.",
+ c11:"Розлад особистості 6D10 + домени негативної афективності (6D11.0) і відстороненості (6D11.1).",
+ conf:[["social","Страх обмежений ситуаціями, без загального почуття неповноцінності"],["schizoid","Не прагне близькості взагалі"],["dependent","Шукає опіки, а не уникає стосунків"]],
+ tx:"КПТ з поступовою експозицією, схема-терапія · групова терапія, тренування соціальних навичок · СІЗЗС при супутній соціальній тривозі (лікар)"},
+
+{id:"dependent",s:"per",ua:"Залежний розлад особистості",en:"Dependent Personality Disorder",dsm:"F60.7",i10:"F60.7",i11:"6D10 + 6D11.0",
+ age:"Стійкий патерн із ранньої дорослості. Кластер C.",
+ n:"5 з 8 ознак надмірної потреби в опіці, покірності й страху розлуки",
+ t:"Без мінімальної тривалості — стійкий патерн із ранньої дорослості",
+ ex:"Залежність, зумовлена реальною хворобою, інвалідністю чи культурними нормами · інший розлад, речовина чи медичний стан",
+ cr:[["Важко ухвалювати щоденні рішення без порад і запевнень","Difficulty making decisions"],["Потребує, щоб інші брали відповідальність за важливі сфери життя","Needs others to assume responsibility"],["Важко висловлювати незгоду через страх утратити підтримку","Difficulty disagreeing"],["Важко починати справи самостійно — через невпевненість, а не брак мотивації","Difficulty initiating"],["Робить надмірно багато, навіть неприємне, заради підтримки","Goes to excessive lengths"],["Дискомфорт і безпорадність на самоті","Uncomfortable alone"],["Після завершення стосунків терміново шукає нові","Urgently seeks another relationship"],["Нереалістичний страх залишитися без опіки","Fears being left alone"]],
+ c10:"F60.7: перекладання рішень на інших, підпорядкування своїх потреб, небажання висувати вимоги, безпорадність на самоті, страх бути покинутим.",
+ c11:"Розлад особистості 6D10 + переважно домен негативної афективності (6D11.0).",
+ note:"Залежний патерн підвищує ризик залишатися в кривдних стосунках — уважно оцінюйте безпеку.",
+ conf:[["bpd","Нестабільні стосунки, гнів і імпульсивність, а не покірність"],["avoidant","Уникає стосунків, а не чіпляється за них"],["mdd","Безпорадність лише під час депресивного епізоду"]],
+ tx:"КПТ і схема-терапія з поступовим розвитком автономії · тренування асертивності й навичок рішення проблем · стежити, щоб залежність не перенеслася на терапевта"},
+
+{id:"ocpd",s:"per",ua:"Обсесивно-компульсивний розлад особистості",en:"Obsessive-Compulsive Personality Disorder",dsm:"F60.5",i10:"F60.5",i11:"6D10 + 6D11.4",
+ age:"Стійкий патерн із ранньої дорослості. Кластер C.",
+ n:"4 з 8 ознак заклопотаності порядком, перфекціонізмом і контролем ціною гнучкості й ефективності",
+ t:"Без мінімальної тривалості — стійкий патерн із ранньої дорослості",
+ ex:"Краще пояснює інший розлад (ОКР можна ставити разом, якщо є справжні обсесії й компульсії)",
+ cr:[["Заклопотаність деталями, правилами, списками — аж до втрати суті справи","Preoccupation with details"],["Перфекціонізм, що заважає завершувати завдання","Perfectionism interferes"],["Надмірна відданість роботі коштом відпочинку й дружби","Devotion to work"],["Надмірна сумлінність, негнучкість у питаннях моралі й цінностей","Overconscientious"],["Не може викинути зношені, непотрібні речі","Unable to discard"],["Неохоче доручає справи, якщо не зроблять «точно як треба»","Reluctant to delegate"],["Скупість щодо себе й інших","Miserly"],["Ригідність і впертість","Rigidity, stubbornness"]],
+ c10:"F60.5 «Ананкастний розлад особистості»: сумніви й обережність, заклопотаність деталями, перфекціонізм, надмірна сумлінність, педантичність, ригідність, наполягання, щоб інші робили «по-його»; настирливі думки — не такої сили, як при ОКР.",
+ c11:"Розлад особистості 6D10 + домен ананкастності (6D11.4) — перфекціонізм і поведінкова стриманість.",
+ conf:[["ocd","Справжні нав’язливі небажані думки й ритуали"],["hoard","Захаращеність житла, а не лише окремі непотрібні речі"],["autism","Ригідність і рутини з раннього розвитку, відмінності комунікації"]],
+ tx:"КПТ, схема-терапія — робота з перфекціонізмом і ригідними правилами · психодинамічна терапія · ліки — для супутньої тривоги чи депресії (лікар)"},
+
+/* ===== ЗАЛЕЖНОСТІ ===== */
+{id:"oud",s:"sub",ua:"Розлад вживання опіоїдів",en:"Opioid Use Disorder",dsm:"F11.10 / F11.20",i10:"F11.1 / F11.2",i11:"6C43.1 / 6C43.2",
+ tl:[[91,365,"МКХ-11: ≥3 міс. щоденного вживання"],[365,END,"DSM / МКХ: ознаки протягом 12 місяців",1]],
+ n:"2 з 11 ознак (ті самі, що для алкоголю); тяжкість: 2–3 — легкий, 4–5 — помірний, 6 і більше — тяжкий",
+ t:"Протягом <span class=big>12</span> місяців",
+ ex:"Толерантність і відміна при прийомі опіоїдів під медичним наглядом (знеболення, замісна терапія) не зараховуються",
+ cr:[["Утрата контролю, невдалі спроби зменшити, потяг","Impaired control, craving"],["Наслідки для роботи, стосунків, безпеки","Social impairment, risky use"],["Толерантність","Tolerance"],["Відміна: дисфорія, нудота, біль у м’язах, сльозотеча й нежить, розширені зіниці, «гусяча шкіра», пітливість, діарея, позіхання, гарячка, безсоння","Withdrawal"]],
+ sp:"Рання / стійка ремісія · на підтримувальній терапії · у контрольованому середовищі · тяжкість",
+ c10:"F11.1 шкідливе вживання і F11.2 синдром залежності — 3 з 6 ознак протягом року.",
+ c11:"6C43.1 шкідливий патерн і 6C43.2 залежність — 2 з 3 центральних ознак: порушений контроль, пріоритет вживання, фізіологічні ознаки.",
+ conf:[["aud","Часто поєднується; спільне вживання з опіоїдами різко підвищує ризик передозування"],["mdd","Дисфорія відміни може нагадувати депресію"],["ptsd","Опіоїди як «самолікування» болю й травматичних спогадів"]],
+ tx:"Опіоїдна агоністична (замісна підтримувальна) терапія метадоном чи бупренорфіном — найефективніший метод, знижує смертність (лікар) · налоксон для людини й близьких · психосоціальна підтримка, мотиваційне інтерв’ю, КПТ · зменшення шкоди",
+ risk:"Високий ризик смертельного передозування — особливо після періоду тверезості (втрачена толерантність), при поєднанні з алкоголем чи бензодіазепінами."},
+
+{id:"cud",s:"sub",ua:"Розлад вживання канабісу",en:"Cannabis Use Disorder",dsm:"F12.10 / F12.20",i10:"F12.1 / F12.2",i11:"6C41.1 / 6C41.2",
+ tl:[[91,365,"МКХ-11: ≥3 міс. щоденного вживання"],[365,END,"DSM / МКХ: ознаки протягом 12 місяців",1]],
+ n:"2 з 11 ознак; тяжкість: 2–3 — легкий, 4–5 — помірний, 6 і більше — тяжкий",
+ t:"Протягом <span class=big>12</span> місяців",
+ ex:"Інтоксикацію чи відміну без патерну вживання кодують окремо",
+ cr:[["Утрата контролю, невдалі спроби зменшити, потяг","Impaired control, craving"],["Наслідки для навчання, роботи, стосунків","Social impairment"],["Толерантність","Tolerance"],["Відміна протягом тижня після припинення інтенсивного вживання: дратівливість, тривога, порушення сну, знижений апетит, неспокій, пригнічений настрій, тілесний дискомфорт","Withdrawal"]],
+ sp:"Рання / стійка ремісія · у контрольованому середовищі · тяжкість",
+ c10:"F12.1 шкідливе вживання і F12.2 синдром залежності — 3 з 6 ознак протягом року.",
+ c11:"6C41.1 шкідливий патерн і 6C41.2 залежність — 2 з 3 центральних ознак.",
+ conf:[["gad","Тривога може бути симптомом відміни"],["schizo","Психоз через канабіс минає з тверезістю; часте вживання з високим вмістом ТГК — чинник ризику психозу"],["dpd","Деперсоналізація, що почалася після вживання"]],
+ tx:"Мотиваційне інтерв’ю + КПТ (MET/CBT), менеджмент непередбачених підкріплень (contingency management) · затверджених ліків немає",
+ risk:"У молодих людей і за психотичних симптомів — спостереження за ризиком психозу."},
+
+{id:"stim",s:"sub",ua:"Розлад вживання стимуляторів",en:"Stimulant Use Disorder",dsm:"F15.x0 / F14.x0",i10:"F15 / F14",i11:"6C46 / 6C45",
+ tl:[[91,365,"МКХ-11: ≥3 міс. щоденного вживання"],[365,END,"DSM / МКХ: ознаки протягом 12 місяців",1]],
+ n:"2 з 11 ознак щодо амфетамінів, метамфетаміну, кокаїну чи інших стимуляторів; тяжкість — як для інших речовин",
+ t:"Протягом <span class=big>12</span> місяців",
+ ex:"Толерантність і відміна при прийомі стимуляторів за призначенням лікаря (напр., при СДУГ) не зараховуються",
+ cr:[["Утрата контролю, невдалі спроби зменшити, потяг","Impaired control, craving"],["Наслідки для роботи, стосунків, безпеки","Social impairment, risky use"],["Толерантність","Tolerance"],["Відміна: дисфорія + втома, яскраві неприємні сни, безсоння чи гіперсомнія, підвищений апетит, загальмованість чи збудження","Withdrawal"]],
+ sp:"Речовина: амфетаміноподібні (F15), кокаїн (F14), інші · ремісія · тяжкість",
+ c10:"F15 «інші стимулятори, включно з кофеїном» і F14 «кокаїн»: .1 шкідливе вживання, .2 залежність.",
+ c11:"6C46 стимулятори (амфетаміни, метамфетамін, меткатинон), 6C45 кокаїн; 6C47 — синтетичні катинони: шкідливий патерн (.1) і залежність (.2).",
+ conf:[["bp1","Підйом лише під час вживання — індукований стан, а не манія"],["schizo","Стимуляторний психоз з параноєю зазвичай минає з тверезістю"],["adhd","Часто поєднуються; лікування СДУГ може знизити ризик"]],
+ tx:"Менеджмент непередбачених підкріплень (contingency management) — найсильніші докази · КПТ, підхід підкріплення спільнотою · затверджених ліків немає (лікар — для супутніх станів)",
+ risk:"Ризики: психоз, порушення серцевого ритму, інсульт; у період відміни — тяжка дисфорія й суїцидальні думки."},
+
+{id:"gambling",s:"sub",ua:"Розлад азартних ігор (лудоманія)",en:"Gambling Disorder",dsm:"F63.0",i10:"F63.0",i11:"6C50",
+ tl:[[365,END,"протягом 12 місяців",1]],
+ n:"4 з 9 ознак стійкої проблемної гри",
+ t:"Протягом <span class=big>12</span> місяців",
+ ex:"Гра лише під час маніакального епізоду",
+ cr:[["Потрібні дедалі більші ставки, щоб відчути збудження","Increasing amounts"],["Неспокій і дратівливість при спробах зменшити","Restless when cutting down"],["Повторні невдалі спроби контролювати чи припинити","Unsuccessful efforts to stop"],["Постійні думки про гру й гроші на неї","Preoccupation"],["Грає, коли погано на душі","Gambles when distressed"],["«Відіграється» після програшу","Chasing losses"],["Бреше, щоб приховати масштаби гри","Lies to conceal"],["Ставить під загрозу стосунки, роботу, навчання","Jeopardized relationships or work"],["Покладається на інших, щоб покрити борги","Relies on others for money"]],
+ sp:"Епізодичний / стійкий · рання / стійка ремісія · тяжкість: легкий 4–5, помірний 6–7, тяжкий 8–9 ознак",
+ c10:"F63.0 «Патологічна схильність до азартних ігор» — серед розладів звичок і потягів: часті повторні епізоди гри, що домінують у житті попри наслідки.",
+ c11:"6C50 — серед розладів, пов’язаних із залежною поведінкою: порушений контроль, пріоритет гри, продовження попри шкоду; зазвичай протягом 12 місяців. Переважно офлайн (6C50.0) або онлайн (6C50.1). Поруч — розлад ігрової діяльності (відеоігри) 6C51.",
+ conf:[["bp1","Гра лише в епізодах манії"],["aud","Часто поєднуються"],["mdd","Гра як спосіб «утекти» від пригніченості"]],
+ tx:"КПТ, мотиваційне інтерв’ю · групи взаємодопомоги · самообмеження (блокування сайтів і застосунків), фінансовий контроль за участі близьких · налтрексон — за рішенням лікаря",
+ risk:"Один із найвищих ризиків суїциду серед залежностей — особливо при великих боргах; запитуйте прямо."}
+
+];
+const ORD=Object.keys(SECS);const SUB=["paranoid","schizoid","schizotypal","antisocial","bpd","histrionic","narcissistic","avoidant","dependent","ocpd"];const si=d=>{const k=SUB.indexOf(d.id);return k<0?0:k};DX.sort((a,b)=>ORD.indexOf(a.s)-ORD.indexOf(b.s)||si(a)-si(b));
+DX.forEach((d,i)=>d.no=i+1);
+const BY=Object.fromEntries(DX.map(d=>[d.id,d]));
+
+/* ---------- «Число, яке вирішує» ---------- */
+const PAIRS=[
+ {t:"Марення і галюцинації",segs:[[1,30,"короткочасний"],[30,182,"шизофреноформний"],[182,END,"шизофренія"]],marks:[30,182],num:"1 місяць · 6 місяців",
+  txt:"Симптоми ті самі. Менше місяця з повним одужанням — короткочасний психотичний розлад; від 1 до 6 місяців — шизофреноформний; 6 місяців і довше — шизофренія.",
+  icd:"МКХ-10 і МКХ-11 ставлять шизофренію вже після 1 місяця симптомів — шизофреноформного розладу там немає.",ids:["brief","schizophreniform","schizo"]},
+ {t:"Піднесений настрій",segs:[[4,7,"гіпоманія"],[7,END,"манія"]],marks:[4,7],num:"4 дні · 1 тиждень",
+  txt:"Щонайменше 4 дні без тяжкого порушення — гіпоманія (разом із депресивним епізодом — БР II). Тиждень і довше, або будь-яка тривалість із госпіталізацією чи психозом — манія, тобто БР I.",
+  icd:"МКХ-10 вимагає двох епізодів для F31 — одна манія кодується F30. МКХ-11 говорить про гіпоманію «кількох днів».",ids:["bp2","bp1"]},
+ {t:"Після травматичної події",segs:[[3,30,"гострий стресовий"],[30,END,"ПТСР"]],marks:[3,30],num:"3 дні · 1 місяць",
+  txt:"Від 3 днів до 1 місяця після події — гострий стресовий розлад. Понад 1 місяць — ПТСР.",
+  icd:"МКХ-10: гостра реакція на стрес триває години–дні. МКХ-11: гостра стресова реакція — не розлад; ПТСР ставлять після «кількох тижнів».",ids:["asd","ptsd","cptsd"]},
+ {t:"Знижений настрій",segs:[[14,730,"великий депресивний епізод"],[730,END,"дистимія"]],marks:[14,730],num:"2 тижні · 2 роки",
+  txt:"2 тижні, більшу частину дня, майже щодня — великий депресивний епізод. Щонайменше 2 роки легшої, але постійної депресії — стійкий депресивний розлад (дистимія).",
+  icd:"Тут усі три класифікації сходяться: 2 тижні для епізоду, 2 роки для дистимії.",ids:["mdd","dysthymia"]},
+ {t:"Стресор без травми",segs:[[1,91,"початок"],[91,182,"минає"]],marks:[91,182],num:"3 місяці · 6 місяців",
+  txt:"Симптоми з’являються протягом 3 місяців після стресора й минають протягом 6 місяців після його завершення — розлад адаптації.",
+  icd:"МКХ-10 і МКХ-11: початок — протягом 1 місяця після стресора.",ids:["adj"]},
+ {t:"Втрата близької людини",segs:[[182,365,"МКХ-11"],[365,END,"DSM-5-TR"]],marks:[182,365],num:"6 місяців · 12 місяців",
+  txt:"Розлад тривалого горя: за МКХ-11 — щонайменше 6 місяців після втрати, за DSM-5-TR — щонайменше 12 (у дітей — 6).",
+  icd:"У МКХ-10 окремого діагнозу немає.",ids:["pgd"]},
+ {t:"Тривога",segs:[[30,182,"панічний"],[182,END,"ГТР, фобії, соціальна, агорафобія"]],marks:[30,182],num:"1 місяць · 6 місяців",
+  txt:"Панічний розлад — щонайменше місяць стійкого страху нових атак. Генералізована тривога, соціальна тривога, агорафобія та специфічні фобії за DSM — 6 місяців.",
+  icd:"МКХ-11 замість 6 місяців каже «кілька місяців»; МКХ-10 для фобій тривалості не вказує.",ids:["panic","gad","social","agora","phobia"]},
+ {t:"Безсоння",segs:[[30,91,"МКХ-10"],[91,END,"DSM-5-TR, МКХ-11"]],marks:[30,91],num:"1 місяць · 3 місяці",
+  txt:"Щонайменше 3 ночі на тиждень: за МКХ-10 достатньо місяця, за DSM-5-TR і МКХ-11 потрібно 3 місяці.",
+  icd:"У МКХ-11 коротше безсоння — окремий діагноз «короткочасне безсоння» 7A01.",ids:["insomnia"]},
+ {t:"Сплутаність і пам’ять",segs:[[H,7,"делірій"],[182,END,"деменція"]],marks:[7,182],num:"години–дні · 6 місяців",
+  txt:"Делірій розвивається за години чи кілька днів і коливається протягом доби. Деменція наростає місяцями й роками, свідомість і увага довго збережені.",
+  icd:"МКХ-10 для впевненого діагнозу деменції вимагає 6 місяців; DSM-5-TR мінімальної тривалості не має. Делірій часто накладається на деменцію.",ids:["delirium","dementia"]},
+ {t:"Переїдання",segs:[[30,91,"булімія за МКХ-11"],[91,END,"булімія і КП за DSM-5-TR"]],marks:[30,91],num:"1 раз на тиждень · 3 місяці",
+  txt:"Епізоди переїдання щонайменше раз на тиждень протягом 3 місяців: з регулярною компенсаторною поведінкою — булімія, без неї — компульсивне переїдання.",
+  icd:"МКХ-11 для булімії вимагає лише місяць; МКХ-10 — двох епізодів на тиждень, а компульсивного переїдання як окремого діагнозу не має.",ids:["bulimia","bed"]}
+];
+
+/* ---------- Блок-схеми ---------- */
+const FLOWS=[
+ {id:"f-psy",t:"Марення або галюцинації",intro:"Починайте тут, якщо є психоз: марення, галюцинації або дезорганізоване мовлення.",
+  st:[
+   ["Симптоми пов’язані з речовиною, ліками або відміною?","Психотичний розлад, спричинений речовиною чи ліками (F1x.5)",2],
+   ["Їх пояснює медичний стан — епілепсія, пухлина, енцефаліт, делірій?","Психотичний розлад через інший медичний стан (F06.0–F06.2)",3],
+   ["Психоз буває лише під час епізодів депресії чи манії?",["mdd","bp1"],4],
+   ["Афективні епізоди займають більшу частину хвороби, і є ≥2 тижні психозу без них?",["schizoaff"],5],
+   ["Лише марення ≥1 місяця, без інших симптомів шизофренії, функціонування збережене?",["delus"],6],
+   ["Від 1 дня до 1 місяця, з повним поверненням до попереднього рівня?",["brief"],7],
+   ["Від 1 до 6 місяців загалом?",["schizophreniform"],["schizo"]]],
+  key:"<b>Число, яке вирішує: 1 місяць і 6 місяців.</b> Ті самі симптоми — три діагнози, і розділяє їх лише тривалість."},
+ {id:"f-dep",t:"Знижений настрій",intro:"Починайте тут, якщо провідна скарга — смуток, втрата інтересу, безнадія.",
+  st:[
+   ["Пов’язано з речовиною, ліками чи медичним станом (гіпотиреоз, анемія, інсульт)?","Депресивний розлад через речовину чи медичний стан — спершу медичне обстеження",2],
+   ["Чи був будь-коли маніакальний або гіпоманіакальний епізод?",["bp1","bp2"],3],
+   ["Чи є психоз ≥2 тижні поза афективними епізодами?",["schizoaff"],4],
+   ["5 з 9 симптомів, серед них пригнічений настрій або ангедонія, ≥2 тижні?",["mdd"],5],
+   ["Пригнічений настрій більшість днів ≥2 роки, без повних епізодів?",["dysthymia"],6],
+   ["Почалося після смерті близької людини й триває ≥12 місяців?",["pgd"],7],
+   ["Реакція на ідентифікований стресор, що почалася протягом 3 місяців?",["adj"],"Інший уточнений або неуточнений депресивний розлад"]],
+  key:"<b>Число, яке вирішує: 2 тижні і 2 роки.</b> Перед будь-яким депресивним діагнозом уточніть, чи були колись гіпоманії."},
+ {id:"f-anx",t:"Тривога і страх",intro:"Починайте тут, якщо провідна скарга — тривога, паніка, страх або уникання.",
+  st:[
+   ["Пов’язано з речовиною (кофеїн, стимулятори, відміна) чи медичним станом (гіпертиреоз, аритмія)?","Тривожний розлад через речовину чи медичний стан",2],
+   ["Тривога почалася після травматичної події?","Перейдіть до схеми «Після травматичної події»",3],
+   ["Нав’язливі небажані думки та ритуали, щоб їх нейтралізувати?",["ocd"],4],
+   ["Раптові неочікувані атаки + ≥1 місяць страху нових атак?",["panic"],5],
+   ["Страх кількох ситуацій, звідки важко вибратися (транспорт, натовп, поза домом)?",["agora"],6],
+   ["Страх оцінки й приниження в соціальних ситуаціях?",["social"],7],
+   ["Страх одного конкретного об’єкта чи ситуації?",["phobia"],8],
+   ["Страх розлуки з близькими людьми?",["sep"],9],
+   ["Надмірне занепокоєння з багатьох приводів ≥6 місяців + 3 з 6 симптомів?",["gad"],"Розлад адаптації з тривогою (якщо є стресор) або інший уточнений тривожний розлад"]],
+  key:"<b>Число, яке вирішує: 1 місяць і 6 місяців.</b> Панічний розлад — місяць страху нових атак; більшість інших тривожних розладів за DSM — 6 місяців."},
+ {id:"f-tr",t:"Після травматичної події",intro:"Починайте тут, якщо симптоми з’явилися після події, що загрожувала життю, тілесній цілісності чи сексуальному насильству.",
+  st:[
+   ["Чи можуть симптоми пояснюватися ЧМТ (контузією), речовиною чи медичним станом?","Спершу медичне обстеження; ЧМТ і ПТСР часто співіснують",2],
+   ["Минуло менше 3 днів після події?","Гостра реакція на стрес — очікувана реакція (МКХ-10 F43.0, МКХ-11 QE84): психологічна перша допомога",3],
+   ["Від 3 днів до 1 місяця і 9 з 14 симптомів?",["asd"],4],
+   ["Понад місяць: вторгнення, уникання, негативні зміни думок і настрою, збудження?",5,6],
+   ["Додатково — порушення регуляції емоцій, стійкий негативний образ себе й труднощі у стосунках?",["cptsd"],["ptsd"]],
+   ["Повних критеріїв немає, але дистрес непропорційний або функціонування порушене?",["adj"],"Природна реакція — або перевірте ВДР, панічний розлад, розлад вживання алкоголю"]],
+  key:"<b>Число, яке вирішує: 3 дні і 1 місяць.</b> Комплексний ПТСР існує лише в МКХ-11; у DSM-5-TR це ПТСР із супутніми діагнозами."},
+ {id:"f-eat",t:"Харчова поведінка",intro:"Починайте тут, якщо є обмеження їжі, переїдання, очищення або виражена вибірковість у їжі.",
+  st:[
+   ["Значно знижена вага через обмеження їжі?",2,3],
+   ["Є страх набрати вагу або порушене сприйняття тіла?",["an"],["arfid"]],
+   ["Епізоди переїдання з утратою контролю щонайменше раз на тиждень протягом 3 місяців?",4,5],
+   ["Регулярна компенсаторна поведінка — блювання, проносні, голодування, надмірні тренування?",["bulimia"],["bed"]],
+   ["Уникання чи обмеження їжі через сенсорні особливості, брак інтересу або страх удавитися чи вирвати?",["arfid"],"Інший уточнений розлад харчової поведінки (напр., пургінговий розлад, синдром нічного харчування)"]],
+  key:"<b>Число, яке вирішує: раз на тиждень і 3 місяці.</b> Вага і страх набрати її відрізняють анорексію від ARFID; компенсаторна поведінка — булімію від компульсивного переїдання."},
+ {id:"f-cog",t:"Сплутаність і порушення пам’яті в дорослого",intro:"Починайте тут, якщо людина дезорієнтована, забудькувата, «не така, як була».",
+  st:[
+   ["Порушення уваги й усвідомлення виникло за години–дні й коливається протягом доби?",["delirium"],2],
+   ["Чи може це пояснюватися речовинами чи ліками (алкоголь, бензодіазепіни, холінолітики)?","Нейрокогнітивний розлад, спричинений речовиною, — оцінка лікаря",3],
+   ["Втрачено лише автобіографічні спогади (часто стресові), а нове засвоюється?",["amnesia"],4],
+   ["Є виражена депресія, і скарги на пам’ять з’явилися разом із нею?",["mdd"],5],
+   ["Поступове зниження в когнітивних сферах, через яке людина втрачає самостійність у щоденних справах?",["dementia"],"Легкий нейрокогнітивний розлад (самостійність збережена) або вікова норма — потрібне нейропсихологічне обстеження"]],
+  key:"<b>Число, яке вирішує: години–дні проти місяців.</b> Делірій — раптовий і мінливий, деменція — повільна й стійка. Делірій — завжди привід для невідкладного звернення до лікаря."}
+];
+
+
+/* ---------- Психічний статус: кишенькові картки ---------- */
+const MSE=[
+ {t:"Загальний вигляд",en:"Appearance",obs:["Вигляд відповідно до віку чи старший","Охайність, гігієна, одяг відповідно до погоди й ситуації","Статура, помітні зміни ваги","Сліди травм, самоушкоджень, татуювання, запах алкоголю"],ask:["Здебільшого спостереження — не запитуйте, а описуйте"],rec:"Чоловік, виглядає відповідно до віку, охайний, одяг відповідає погоді; видимих ушкоджень немає."},
+ {t:"Поведінка і контакт",en:"Behavior & rapport",obs:["Зоровий контакт: підтримує, уникає, пильний","Ставлення до розмови: відкрите, насторожене, вороже, байдуже","Довіра й готовність ділитися","Незвичні дії, реакції на невидимі стимули"],ask:["«Як Вам зараз розмовляти зі мною?»"],rec:"Контакт продуктивний, зоровий контакт підтримує, до розмови налаштований доброзичливо, хоча спершу насторожений."},
+ {t:"Психомоторика",en:"Psychomotor activity",obs:["Загальмованість: повільні рухи, довгі паузи","Збудження: не може всидіти, ходить, заламує руки","Тремор, тики, мимовільні рухи","Акатизія, кататонічні ознаки (застигання, негативізм)"],ask:["«Вам важко всидіти на місці?»"],rec:"Помірне психомоторне збудження: постійно змінює позу, перебирає пальцями; тремору немає."},
+ {t:"Мовлення",en:"Speech",obs:["Темп: повільний, прискорений, тиск мовлення","Гучність і модуляція: монотонне, тихе, гучне","Кількість: бідне, надмірне, з затримками відповіді","Артикуляція, спонтанність"],ask:["Слухайте відповіді на відкриті запитання"],rec:"Мовлення сповільнене, тихе, монотонне, з затримками перед відповіддю; бідне за змістом."},
+ {t:"Настрій",en:"Mood — subjective",obs:["Власний опис людини — запишіть її словами в лапках","Самооцінка за шкалою","Стабільність останнім часом"],ask:["«Як би Ви описали свій настрій останнім часом?»","«Від 0 до 10, де 10 — найкраще: скільки сьогодні?»"],rec:"Настрій «наче все сіре», 3/10, такий більшість днів останній місяць."},
+ {t:"Афект",en:"Affect — objective",obs:["Тип: дисфоричний, тривожний, евтимний, піднесений, дратівливий","Діапазон: повний, обмежений, сплощений","Стабільність: стійкий, лабільний","Відповідність настрою та змісту розмови (конгруентність)"],ask:["Спостереження за обличчям, голосом, позою під час розмови"],rec:"Афект дисфоричний, обмеженого діапазону, конгруентний настрою; плаче, коли говорить про сина."},
+ {t:"Мислення: форма",en:"Thought process",obs:["Послідовне й цілеспрямоване — норма","Обставинність: багато деталей, але повертається до суті","Тангенційність: іде вбік і не повертається","Зісковзування, скачка ідей, обриви думки, персеверації, незв’язність"],ask:["Оцінюйте за тим, як людина відповідає, а не що каже"],rec:"Мислення послідовне, цілеспрямоване, дещо сповільнене; порушень асоціативного процесу не виявлено."},
+ {t:"Мислення: зміст",en:"Thought content",obs:["Провідні теми, руміації, заклопотаність","Нав’язливості (обсесії) — небажані, людина з ними бореться","Надцінні ідеї, ідеї відношення","Марення: тип, переконаність, вплив на поведінку","Суїцидальні думки та думки про шкоду іншим — див. картку «Ризик»"],ask:["«Чи бувають думки, які Вам неприємні, але постійно повертаються?»","«Чи відчуваєте, що хтось хоче Вам зашкодити або стежить за Вами?»"],rec:"Зміст думок — провина перед побратимами, безнадія щодо майбутнього; маячних ідей не виявлено."},
+ {t:"Сприйняття",en:"Perception",obs:["Галюцинації: модальність (слухові, зорові, тактильні…), зміст, чи коментують чи наказують","Ілюзії","Деперсоналізація, дереалізація","Ознаки, що людина реагує на щось невидиме"],ask:["«Чи бувало, що Ви чули голоси чи звуки, коли поруч нікого немає?»","«Чи бачили те, чого не бачать інші?»","«Чи буває відчуття, що світ або Ви самі — нереальні?»"],rec:"Галюцинацій не описує й не виявляє ознак реагування на них; періодична дереалізація під час флешбеків."},
+ {t:"Свідомість і орієнтування",en:"Consciousness & orientation",obs:["Рівень свідомості: ясна, оглушення, сонливість, коливання","Орієнтування в часі, місці, власній особі, ситуації","Коливання протягом розмови — думайте про делірій"],ask:["«Яке сьогодні число, місяць, рік?»","«Де ми зараз?»","«Як Вас звати? Чому Ви тут?»"],rec:"Свідомість ясна; орієнтування в часі, місці, власній особі та ситуації збережене."},
+ {t:"Увага і концентрація",en:"Attention & concentration",obs:["Чи відволікається під час розмови","Чи утримує запитання, не просить повторити"],ask:["Від 100 віднімати по 7 (5 кроків)","Назвати дні тижня або місяці у зворотному порядку","Повторити ряд цифр уперед і назад"],rec:"Увага помірно знижена: у серійному відніманні 2 помилки з 5, легко відволікається."},
+ {t:"Пам’ять",en:"Memory",obs:["Негайне відтворення — повторити 3 слова","Короткочасна — ті самі 3 слова через 5 хвилин","Довготривала — автобіографічні події, перевірені з інших джерел","Чи засвоює нове"],ask:["«Запам’ятайте три слова: яблуко, стіл, монета»","«Що Ви робили вчора? Що їли на сніданок?»"],rec:"Негайне відтворення 3/3, відстрочене 2/3 з підказкою; автобіографічна пам’ять збережена. При сумнівах — MoCA."},
+ {t:"Абстрактне мислення та інтелект",en:"Abstraction & intellect",obs:["Розуміння прислів’їв: абстрактне чи конкретне","Узагальнення: що спільного між предметами","Словниковий запас, обізнаність — відповідно до освіти"],ask:["«Що означає: “Не плюй у криницю — знадобиться води напитися”?»","«Що спільного між яблуком і грушею? Між столом і стільцем?»"],rec:"Абстрактне мислення збережене: прислів’я тлумачить правильно; інтелект відповідає освіті."},
+ {t:"Критика (інсайт)",en:"Insight",obs:["Чи визнає, що щось змінилося","Чи пов’язує зміни зі станом здоров’я, а не лише із зовнішніми причинами","Чи погоджується на допомогу","Рівень: повна, часткова, відсутня"],ask:["«Як Ви самі пояснюєте, що з Вами відбувається?»","«Що, на Вашу думку, могло б допомогти?»"],rec:"Критика часткова: визнає проблеми зі сном і гнівом, але пов’язує їх лише з роботою; погоджується на консультацію."},
+ {t:"Судження",en:"Judgment",obs:["Рішення в реальних ситуаціях останнім часом — гроші, безпека, стосунки","Чи передбачає наслідки","Гіпотетичні задачі — менш інформативні"],ask:["«Як Ви вирішили, що робити, коли це сталося?»"],rec:"Судження знижене: останнього тижня сідав за кермо після вживання алкоголю."},
+ {t:"Ризик",en:"Risk",obs:["Суїцид: думки, намір, план, засоби, підготовка, попередні спроби","Самоушкодження без суїцидального наміру","Ризик для інших: думки про шкоду, доступ до зброї","Нехтування собою, вразливість до експлуатації","Захисні чинники: близькі, діти, віра, плани, звернення по допомогу"],ask:["«Чи бувають думки, що краще було б не жити?»","«Чи думали Ви, як могли б це зробити? Чи є план?»","«Чи є доступ до зброї, ліків?»","«Що Вас тримає?»"],rec:"Пасивні суїцидальні думки без наміру й плану; спроб не було; має зброю вдома; захисні чинники — донька, робота. Складено план безпеки."}
+];
+const MSE_EXAMPLE="Чоловік 38 років, виглядає відповідно до віку, охайний. Контакт продуктивний, спершу насторожений, зоровий контакт підтримує. Психомоторно помірно збуджений. Мовлення звичайного темпу, модульоване. Настрій «на межі», 4/10. Афект тривожний, обмеженого діапазону, конгруентний. Мислення послідовне, цілеспрямоване; зміст — гіперпильність, провина перед побратимами, нав’язливі спогади про бій. Галюцинацій не описує; епізоди дереалізації під час флешбеків. Свідомість ясна, орієнтування повне. Увага помірно знижена, пам’ять збережена. Абстрактне мислення збережене. Критика часткова. Судження збережене. Ризик: пасивні суїцидальні думки без наміру й плану, має доступ до зброї; захисні чинники — родина. Складено план безпеки, обговорено зберігання зброї.";
+const RISK_STEPS=[
+ ["Безпосередня небезпека","Є намір і план зараз, засоби під рукою, триває спроба або гострий психоз із загрозою: не залишайте людину саму; викликайте екстрену допомогу — <b>103</b> або <b>112</b>; якщо безпечно — приберіть засоби."],
+ ["Високий ризик без негайної загрози","Направлення до психіатра того самого дня; повідомте супервізора чи керівника; залучіть близьких (за згодою людини, якщо це можливо); складіть план безпеки разом."],
+ ["Помірний чи низький ризик","План безпеки; обмеження доступу до засобів (зброя, запаси ліків); наступна зустріч — найближчим часом; домовленість, як зв’язатися в кризі."],
+ ["План безпеки (6 кроків)","1) Мої сигнали тривоги · 2) Що я можу зробити сам · 3) Люди й місця, що відволікають · 4) Кого я можу попросити про допомогу · 5) Фахівці та служби · 6) Як зробити довкілля безпечнішим. Наприкінці — «Що для мене важливе і заради чого жити»."],
+ ["Документування","Запишіть, що саме запитували, що відповіла людина (цитатами), Вашу оцінку ризику, ухвалені рішення й наступні кроки."],
+ ["Конфіденційність","Межі конфіденційності обговорюйте на початку роботи. При загрозі життю дійте відповідно до законодавства та правил Вашої установи."],
+ ["Контакти","Екстрена допомога: <b>103</b>, <b>112</b>. Місцеві кризові служби, психіатр і контакти Вашої громади: ______________________________"]
+];
+function renderMSE(){
+  $('#mse').innerHTML=`<div class="msegrid">${MSE.map((c,i)=>`<div class="msec"><div class="kicker">Картка ${i+1} з ${MSE.length}</div><h2>${c.t}</h2><div class="en">${c.en}</div>
+   <div class="mh">Що спостерігати</div><ul>${c.obs.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <div class="mh">Що запитати</div><ul class="ask">${c.ask.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <div class="mh">Як записати</div><div class="rec">${c.rec}</div></div>`).join('')}</div>
+   <div class="msec wide"><div class="kicker">Приклад повного запису</div><h2>Психічний статус: зразок</h2><div class="rec" style="margin-top:8px">${MSE_EXAMPLE}</div></div>
+   <div class="msec wide riskcard"><div class="kicker">Аркуш</div><h2>Що робити, коли є ризик</h2>${RISK_STEPS.map(r=>`<div class="rstep"><b>${r[0]}</b>${r[1]}</div>`).join('')}</div>`;
+}
+
+/* ---------- рендер ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>s;
+function axisHTML(){
+  let h='<div class="axis">';
+  MINOR.forEach(v=>h+=`<div class="tk" style="left:${pos(v)}%"></div>`);
+  TICKS.forEach(([v,l])=>h+=`<div class="tk big" style="left:${pos(v)}%"></div><div class="lb" style="left:${Math.min(Math.max(pos(v),6),94)}%">${l}</div>`);
+  return h+'</div>';
+}
+function lblStyle(a,b){const l=pos(a),r=pos(Math.min(b,MAX));return l>55?`right:${100-r}%`:`left:${l}%`}
+function timeline(tl,marks){
+  let h='<div class="tl">'+axisHTML()+'<div class="rows" style="position:relative">';
+  tl.forEach(([a,b,lab,m])=>{
+    const l=pos(a),w=pos(Math.min(b,MAX))-l;
+    h+=`<div class="trow"><div class="t${m?' main':''}" style="${lblStyle(a,b)}">${lab}</div><div class="bar${m?' main':''}" style="left:${l}%;width:${Math.max(w,1.2)}%"></div></div>`;
+  });
+  (marks||[]).forEach(v=>h+=`<div class="mark" style="left:calc(${pos(v)}% - 1px)"></div>`);
+  return h+'</div></div>';
+}
+function confHTML(c){
+  if(c[0]){const d=BY[c[0]];return `<a href="#dx-${d.id}"><div class="h">${d.ua}</div>${c[1]}<div class="r">${d.i10} · діагноз ${d.no}</div></a>`}
+  return `<div class="cf"><div class="h">${c[1]}</div>${c[2]}<div class="r">${c[3]||''}</div></div>`;
+}
+function card(d){
+  const S=SECS[d.s];
+  return `<article class="card" id="dx-${d.id}" data-s="${d.s}" data-q="${(d.ua+' '+d.en+' '+d.dsm+' '+d.i10+' '+d.i11).toLowerCase()}">
+  <div class="kicker">Діагноз ${d.no} / ${DX.length}</div>
+  <h2>${d.ua}</h2><div class="en">${d.en}</div>
+  <div class="codes"><span class="code"><small>DSM-5-TR</small>${d.dsm}</span><span class="code"><small>МКХ-10</small>${d.i10}</span><span class="code c11"><small>МКХ-11</small>${d.i11}</span></div>
+  <div class="secline">${S[0]}</div>
+  ${d.tl?timeline(d.tl):`<div class="agebox"><b>Шкала часу</b>${d.age}</div>`}
+  <table class="q3">
+   <tr><th>Скільки симптомів</th><td>${d.n}</td></tr>
+   <tr><th>Скільки часу</th><td>${d.t}</td></tr>
+   <tr><th>Що його виключає</th><td>${d.ex}</td></tr>
+  </table>
+  <h3>Критерії своїми словами</h3>
+  <ul class="crit">${d.cr.map(c=>`<li><b>${c[0]}</b><i>${c[1]}</i></li>`).join('')}</ul>
+  ${d.sp?`<div class="spec"><b>Специфікатори:</b> ${d.sp}</div>`:''}
+  <h3>У трьох класифікаціях</h3>
+  <div class="cls">${d.cdsm?`<div class="dsm"><b>DSM-5-TR</b>${d.cdsm}</div>`:''}<div><b>МКХ-10</b>${d.c10}</div><div class="i11"><b>МКХ-11</b>${d.c11}</div></div>
+  ${d.note?`<div class="callout">${d.note}</div>`:''}
+  <h3>З чим плутають</h3>
+  <div class="conf">${d.conf.map(confHTML).join('')}</div>
+  <div class="tx"><b>Перша лінія:</b> ${d.tx}</div>
+  ${d.risk?`<div class="risk"><b>Ризик:</b> ${d.risk}</div>`:''}
+  <div class="foot"><span>Атлас психопатології · DSM-5-TR · МКХ-10 · МКХ-11</span><a href="#sec-${d.s}">↑ до мапи розділу</a></div>
+  </article>`;
+}
+function secMap(k){
+  const S=SECS[k], list=DX.filter(d=>d.s===k);
+  let ax='<div class="mapaxis"><span class="sp1"></span><div class="ax">';
+  TICKS.slice(1).forEach(([v,l])=>ax+=`<span style="left:${Math.min(pos(v),93)}%">${l.replace('1 ','')}</span>`);
+  ax+='</div><span></span></div>';
+  let rows=list.map(d=>{
+    let bar;
+    if(d.tl){const m=d.tl.find(x=>x[3])||d.tl[0];const l=pos(m[0]),w=pos(Math.min(m[1],MAX))-l;bar=`<div class="seg" style="left:${l}%;width:${Math.max(w,1.5)}%"></div>`}
+    else bar=`<span class="age">без мінімальної тривалості</span>`;
+    return `<a class="maprow" href="#dx-${d.id}" data-id="${d.id}"><div><div class="nm">${d.ua}</div><div class="cd">${d.dsm} · ${d.i10} · ${d.i11}</div></div><div class="mini">${bar}</div><div class="no">${d.no}</div></a>`;
+  }).join('');
+  return `<section class="secmap" id="sec-${k}" data-s="${k}"><div class="kicker">Мапа розділу</div><h2>${S[0]}</h2><div class="en">${S[1]}</div>${ax}${rows}<div class="maplegend">Смуга — ключовий для діагнозу проміжок часу за DSM-5-TR. Коди: DSM-5-TR · МКХ-10 · МКХ-11. Число праворуч — номер картки.</div></section>`;
+}
+function renderAtlas(){
+  let h='';
+  Object.keys(SECS).forEach(k=>{h+=secMap(k);DX.filter(d=>d.s===k).forEach(d=>h+=card(d))});
+  $('#atlas').innerHTML=h;
+  $('#chips').innerHTML=Object.keys(SECS).map(k=>`<a class="chip" href="#sec-${k}">${SECS[k][2]}</a>`).join('');
+}
+function renderPairs(){
+  $('#pairs').innerHTML=PAIRS.map(p=>{
+    return `<div class="pair"><h2>${p.t}</h2>${timeline(p.segs.map(x=>[x[0],x[1],x[2],1]),p.marks)}
+    <div class="num">Число, яке вирішує:<span>${p.num}</span></div><p>${p.txt}</p><p class="icd">${p.icd}</p>
+    <div class="links">${p.ids.map(i=>`<a class="chip" href="#dx-${i}">${BY[i].ua} · ${BY[i].no}</a>`).join('')}</div></div>`;
+  }).join('');
+}
+function ans(x){
+  if(typeof x==='number')return `→ ${x}`;
+  if(Array.isArray(x))return x.map(i=>`<a href="#dx-${i}">${BY[i].ua}</a> — діагноз ${BY[i].no}`).join('; ');
+  if(x.includes('«Після травматичної події»'))return `<a href="#f-tr">${x}</a>`;
+  return x;
+}
+function renderFlows(){
+  $('#flowlist').innerHTML=FLOWS.map(f=>`<a class="chip" href="#${f.id}">${f.t}</a>`).join('');
+  $('#flows').innerHTML=FLOWS.map((f,fi)=>`<div class="flow" id="${f.id}"><div class="kicker">Блок-схема ${fi+1} з ${FLOWS.length}</div><h2>${f.t}</h2><div class="intro">${f.intro}</div>
+   ${f.st.map((s,i)=>`<div class="step"><div class="sn">${i+1}</div><div class="bx"><div class="q">${s[0]}</div><div class="an"><div><b>Так:</b> ${ans(s[1])}</div><div><b>Ні:</b> ${ans(s[2])}</div></div></div></div>`).join('')}
+   <div class="keybox">${f.key}</div></div>`).join('');
+}
+
+/* ---------- навігація ---------- */
+function show(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+}
+function route(){
+  const h=location.hash.slice(1)||'atlas';
+  let v='atlas';
+  if(h==='pairs')v='pairs'; else if(h==='mse')v='mse'; else if(h==='flows'||h.startsWith('f-'))v='flows';
+  show(v);
+  const el=document.getElementById(h);
+  if(el&&!['atlas','pairs','flows','mse'].includes(h)){
+    if(v==='atlas'&&$('#q').value){$('#q').value='';filter('')}
+    requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));
+  } else window.scrollTo(0,0);
+}
+function filter(q){
+  q=q.trim().toLowerCase();
+  let n=0;
+  document.querySelectorAll('.card').forEach(c=>{const ok=!q||c.dataset.q.includes(q);c.classList.toggle('hide',!ok);if(ok)n++});
+  document.querySelectorAll('.secmap').forEach(s=>s.classList.toggle('hide',!!q));
+  $('#empty').classList.toggle('hide',n>0);
+}
+renderAtlas();renderPairs();renderFlows();renderMSE();
+$('#q').addEventListener('input',e=>{if(location.hash&&location.hash!=='#atlas'){history.replaceState(null,'','#atlas');show('atlas')}filter(e.target.value)});
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
