@@ -30,7 +30,7 @@ button{font:inherit;color:inherit}
 .top p{margin:8px auto 0;color:var(--mute);text-align:center;max-width:52ch}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;margin-top:14px}
 .back{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;min-height:44px;padding:8px 16px;font-weight:700;cursor:pointer}
-.bar .nm{font-weight:800;font-size:18px;text-align:right}
+.bar .nm{font-weight:800;font-size:18px;text-align:right;cursor:pointer}
 .bar .nm span{display:block;font-weight:600;font-size:14px;color:var(--mute)}
 .bar[hidden]{display:none}
 #wheel{width:100%;display:block;aspect-ratio:1/1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -128,6 +128,24 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 .log .t{font-size:13px;color:var(--mute)}
 .log .x{border:0;background:none;cursor:pointer;min-width:44px;min-height:44px;color:var(--mute);font-size:22px}
 </style>
+<style>
+.infob{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:4px 0 6px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;font-size:16px;cursor:pointer;text-align:left}
+.infob .ii{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#2a2833;flex:none}
+dialog.inf{border:0;border-radius:20px;padding:0;max-width:min(560px,92vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog.inf::backdrop{background:rgba(30,28,40,.45);backdrop-filter:blur(3px)}
+.inf .ib{padding:26px 26px 18px;position:relative;overflow:hidden}
+.inf .ih{display:flex;align-items:center;gap:14px}
+.inf .ic{width:46px;height:46px;border-radius:50%;flex:none}
+.inf h2{font-size:26px;font-weight:800}
+.inf .sub{color:var(--mute);font-weight:700;margin:2px 0 0}
+.inf h3{font-size:13px;font-weight:800;color:var(--mute);margin:16px 0 2px}
+.inf p{margin:0;font-size:17px;line-height:1.5}
+.inf .ft{display:flex;justify-content:flex-end;padding:0 18px 18px}
+body.big .inf p{font-size:20px}
+</style>
+<dialog class="inf" id="inf" aria-labelledby="infh"><div class="ib"><div class="ih"><span class="ic" id="infc"></span><div><h2 id="infh"></h2><p class="sub" id="infs"></p></div></div>
+<h3>Що це</h3><p id="inf0"></p><h3>Як проявляється</h3><p id="inf1"></p><h3>Про що говорить цей стан</h3><p id="inf2"></p></div>
+<div class="ft"><button class="btn ghost" id="infx">Закрити</button></div></dialog>
 <section class="sec" id="list" hidden></section>
 <section class="sec">
 <h2>Обрані слова</h2>
@@ -332,7 +350,7 @@ function drawList(){
   const el=document.getElementById('list');
   if(st.zoom===null){el.hidden=true;el.innerHTML='';return;}
   const i=st.zoom;el.hidden=false;
-  el.innerHTML=`<h3 style="margin-top:0">Коротко</h3><ul class="rows">${rowsHTML(i,S[i][3],'i')}</ul><h3>Точніше</h3><ul class="rows">${rowsHTML(i,S[i][4],'o')}</ul>`;
+  el.innerHTML=`<button class="infob" id="infob"><span class="ii" style="background:${S[i][2][1]}">i</span>Що означає «${esc(S[i][0])}»?</button><h3 style="margin-top:8px">Коротко</h3><ul class="rows">${rowsHTML(i,S[i][3],'i')}</ul><h3>Точніше</h3><ul class="rows">${rowsHTML(i,S[i][4],'o')}</ul>`;
 }
 const label=k=>{const [i,r]=k.split(':');const s=S[+i];return r[0]==='i'?s[3][+r.slice(1)]:s[4][+r.slice(1)];};
 const secs=()=>[...new Set([...st.pick].map(k=>+k.split(':')[0]))].sort((a,b)=>a-b);
@@ -489,6 +507,19 @@ function drawCmp(){
 document.getElementById('snapA').addEventListener('click',()=>{st.snaps.a=snap();drawCmp();});
 document.getElementById('snapB').addEventListener('click',()=>{st.snaps.b=snap();drawCmp();});
 drawPal();
+const INFO=[["Стан, у якому тіло й розум відчувають безпеку.", "Рівне дихання, розслаблені м'язи, ясні думки, бажання бути поруч з іншими.", "Зараз є ресурс: можна думати, планувати, бути в контакті. Варто помітити, що допомогло сюди прийти, щоб повертатися до цього."], ["Приплив енергії та інтересу, коли щось захоплює.", "Легкість, швидкість, бажання рухатися й робити, іноді важко зупинитися чи всидіти на місці.", "Є сильне джерело енергії. Важливо не витратити її всю одразу, щоб після злету не настав різкий спад."], ["Стан, коли подразників, справ чи людей більше, ніж нервова система встигає опрацювати.", "Туман у голові, роздратування від звуків і світла, важко переключатися, хочеться тиші й усамітнення.", "Системі потрібна пауза й менше вхідної інформації. Це не слабкість, а межа ресурсу на цей момент."], ["Сильна злість, що піднімається швидше, ніж встигаєш її помітити.", "Жар, стиснуті щелепи й кулаки, різкі слова, після спалаху часто жаль.", "Злість повідомляє, що порушено межу або під загрозою щось важливе. Її енергію можна спрямувати на захист потреби, а не на руйнування."], ["Стан, коли сили й інтерес зникають, а світ ніби тьмяніє.", "Важкість, повільність, бажання сховатися й ні з ким не говорити, «нічого не хочеться».", "Смуток допомагає прожити втрату чи виснаження і просить турботи, тепла й часу. Якщо стан триває тижнями, про це варто поговорити з фахівцем."], ["Захисне «приглушення» почуттів, коли їх забагато або вони здаються небезпечними.", "Ніби дивишся на себе збоку, важко назвати емоцію, почуття приходять із запізненням, тіло відчувається чужим.", "Психіка береже від перевантаження. Повертатися до відчуттів краще поступово: через тіло, дихання і безпечний контакт."], ["Налаштованість нервової системи на пошук небезпеки.", "Настороженість, стежиш за обличчями й звуками, важко розслабитися, очікуєш найгіршого.", "Страх захищає. Але коли небезпека минула, а тривога лишилася, тілу потрібно знову дізнатися, що зараз безпечно."], ["Стан, коли думки перескакують і їх не вдається зібрати докупи.", "Багато «вкладок» у голові, важко почати, губиться нитка, відчуття, що сьогодні ти не такий(-а), як учора.", "Часто це наслідок напруги чи втоми. Допомагає зовнішня опора: записати думки, обрати один маленький крок."], ["Стан, коли показуєш іншим не те, що відчуваєш, і підлаштовуєшся, щоб «вписатися».", "Втома від ролей, відчуття, що справжнього тебе ніхто не бачить, життя «на автоматі».", "Колись маска могла захищати. Зараз важливо знайти людей і місця, де її можна зняти й бути собою."], ["Реакція, коли тіло й думки ніби зупиняються.", "Важко рухатися, говорити, обрати чи почати; важкість і скутість, слова зникають.", "Це давня захисна реакція нервової системи, а не лінощі. Вихід з неї — через м'який рух, дихання і дуже маленькі кроки."], ["Звичка ставити потреби інших вище за свої, щоб уникнути конфлікту чи відторгнення.", "Важко сказати «ні», береш на себе зайве, з'являється провина, коли думаєш про себе.", "Це спосіб зберегти стосунки й відчуття безпеки. Водночас власні потреби теж важливі, і їх можна повертати поступово."], ["Болісне відчуття, що «щось не так» зі мною як із людиною, а не лише з учинком.", "Хочеться сховатися чи зникнути, жар в обличчі, опущений погляд, жорстка самокритика.", "Провина каже «я зробив(-ла) погано», сором — «я поганий(-а)». Сором слабшає, коли про нього можна сказати в безпечних стосунках."]];
+const dlg=document.getElementById('inf');
+function openInfo(i){
+  document.getElementById('infh').textContent=S[i][0];
+  document.getElementById('infs').textContent=S[i][1];
+  document.getElementById('infc').style.background=DEEP[i];
+  INFO[i].forEach((x,k)=>document.getElementById('inf'+k).textContent=x);
+  try{dlg.showModal();}catch(e){dlg.setAttribute('open','');}
+}
+document.getElementById('infx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+document.getElementById('list').addEventListener('click',e=>{if(e.target.closest('#infob'))openInfo(st.zoom);});
+document.getElementById('nm').addEventListener('click',()=>{if(st.zoom!==null)openInfo(st.zoom);});
 render(0); drawSide(); drawBody(); showX();
 }
 </script>
