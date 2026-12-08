@@ -74,6 +74,7 @@ body.big .sec h2,body.big .blk h2{font-size:28px}
 <button class="chip" data-x="chain" aria-pressed="false">Ланцюжок</button>
 <button class="chip" data-x="win" aria-pressed="false">Вікно толерантності</button>
 <button class="chip" data-x="cmp" aria-pressed="false">До і після</button>
+<button class="chip" data-x="rep" aria-pressed="false">Звіт про зустріч</button>
 </div>
 </div>
 <section class="chain" id="chain" hidden>
@@ -282,8 +283,46 @@ body.draw .bz{pointer-events:none}
 <div class="cmpbtns"><button class="btn" id="snapA">Зафіксувати «до»</button><button class="btn ghost" id="snapB">Зафіксувати «після»</button></div>
 <div id="cmpout"></div>
 </section>
+<style>
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin-top:14px}
+.rgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.rgrid .w2{grid-column:span 2}.rgrid .w3{grid-column:1/-1}
+.rgrid input,.rgrid select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.rgrid textarea{min-height:64px;font-size:15px}
+@media(max-width:640px){.rgrid{grid-template-columns:minmax(0,1fr)}.rgrid .w2{grid-column:auto}}
+#r_txt{min-height:360px;font-family:'Times New Roman',Georgia,serif;font-size:16px;line-height:1.5;margin-top:6px}
+.rnote{color:var(--mute);font-size:13px;margin:8px 0 0}
+#printv{display:none}
+@media print{body>*:not(#printv){display:none!important}#printv{display:block;font-family:'Times New Roman',serif;font-size:14pt;line-height:1.5;color:#000}#printv h1{font-size:14pt;text-align:center;color:#5a6b2e;margin:0 0 12pt}#printv h2{font-size:14pt;color:#5a6b2e;margin:12pt 0 4pt}#printv p{margin:0 0 6pt}@page{size:A4;margin:2cm}}
+</style>
+<section class="blk" id="rep" hidden>
+<h2>Звіт про зустріч</h2>
+<p class="lead">Цей блок бачите лише Ви. Дані сесії підставляються в текст автоматично, решту допишіть. Нічого не зберігається.</p>
+<div class="rgrid">
+<label>Клієнт (код або ініціали)<input id="r_cl" autocomplete="off"></label>
+<label>Хто<select id="r_g"><option value="f">клієнтка</option><option value="m">клієнт</option></select></label>
+<label>Зустріч №<input id="r_n" inputmode="numeric" autocomplete="off"></label>
+<label>Дата<input id="r_d" type="date"></label>
+<label>Час: початок<input id="r_t1" type="time"></label>
+<label>Час: завершення<input id="r_t2" type="time"></label>
+<label>Формат<select id="r_f"><option>онлайн</option><option>очно</option></select></label>
+<label class="w2">Психолог<input id="r_p" value="Урожай Оксана Олександрівна, практичний психолог"></label>
+<label class="w3">Запит<textarea id="r_q" placeholder="З чим прийшов(-ла) клієнт, мета зустрічі"></textarea></label>
+<div class="w3"><div style="font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px">Що використано на зустрічі</div><div class="chips" id="r_m"></div></div>
+<label class="w3">Хід зустрічі<textarea id="r_w" placeholder="Що робили, як клієнт реагував"></textarea></label>
+<label class="w3">Спостереження психолога<textarea id="r_o"></textarea></label>
+<label class="w3">Домашнє завдання та рекомендації<textarea id="r_h"></textarea></label>
+<label class="w3">План наступної зустрічі<textarea id="r_nx"></textarea></label>
+</div>
+<h3 style="font-size:14px;color:var(--mute);margin:18px 0 0">Текст звіту — можна редагувати</h3>
+<textarea id="r_txt" aria-label="Текст звіту"></textarea>
+<div class="btns"><button class="btn" id="r_copy">Копіювати</button><button class="btn ghost" id="r_doc">Завантажити Word</button><button class="btn ghost" id="r_pdf">Друк / PDF</button><button class="btn ghost" id="r_re">Оновити текст із даних</button></div>
+<p class="toast" id="r_toast"></p>
+<p class="rnote">Якщо Ви вже змінювали текст вручну, він більше не оновлюється сам — натисніть «Оновити текст із даних». У вікні Claude завантаження й друк можуть бути заблоковані; у «Психологічному кабінеті» вони працюють.</p>
+</section>
 <div class="btns" style="margin-top:22px"><button class="btn ghost" id="reset">Почати заново</button></div>
 </div>
+<div id="printv"></div>
 <script>
 {
 const S = [["Рівновага", "Спокій", ["#DDEFE4", "#B9E0C8", "#C9E6D4"], ["Відчуваю опору", "Відчуваю близькість", "Ясно мислю", "Я впораюся", "Мені добре"], ["На душі спокійно · я в рівновазі", "Я в безпеці · є опора", "Мені легко відкритися · відчуваю тепло", "Мені добре поруч із людьми", "Легко зосередитися · відчуваю бадьорість", "Розум ясний · думається легко", "Є сили · можу діяти", "Вірю в себе · мені це під силу", "Мені всього вистачає · я відпочиваю", "Відчуваю повноту життя · усе добре"]], ["Піднесення", "Радість", ["#FBF1C7", "#F2DC86", "#F7E6A6"], ["Повністю в одній справі", "Мене веде інтерес", "То злет, то спад", "Хочеться повторювати рухи", "Радість через край"], ["Мені цікаво · я зайнятий(-а) справою", "Поринаю з головою · забуваю про час", "Горю ентузіазмом · повно сил", "Мене затягнуло · важко зупинитися", "Я на піднесенні · усе роблю швидко", "Потім різкий спад · всередині порожньо", "Не сидиться на місці · усе всередині гуде", "Мені треба рухатися · без цього важко", "Усе хвилює · усе здається яскравим", "Радість переповнює · втрачаю рівновагу"]], ["Перевантаження", "Я не даю ради", ["#F9DDD3", "#F0B9A5", "#F4CABB"], ["Занадто гучно або яскраво", "Голова переповнена", "Важко переключитися", "Забагато людей", "Бракує часу"], ["Я на взводі · усе тіло свербить", "Мені боляче · треба піти", "У голові туман · повільно міркую", "Застрягаю · нічого не виходить", "Ще не зараз · дайте хвилинку", "Застрягаю · не можу перейти до іншого", "Сил мало · хочеться тиші", "З мене досить · більше ні слова", "Поспішаю · однаково відстаю", "Панікую · часу немає"]], ["Втрачаю самовладання", "Злість", ["#F6D4D4", "#E9A6A6", "#EFBDBD"], ["Так нечесно", "Мене накриває", "Усе навалилося разом", "Зриваюся на інших", "Так не можна"], ["Сержуся · це несправедливо", "Я в люті · ніяк не відпускає", "Втрачаю контроль · мене трусить", "Вибухаю · собою не керую", "Мене хитає · всього забагато", "Захлинаюся · усе одразу", "Огризаюся · різко відповідаю", "Зриваюся · потім шкодую", "Мене це зачіпає · стоїть перед очима", "Усе в мені кипить · не можу відпустити"]], ["Вимкнення", "Смуток", ["#D9E4F4", "#AEC4E6", "#C3D4EE"], ["Сили скінчилися", "Всередині порожньо", "Не бачу сенсу", "Мені це не під силу", "Не шукайте мене"], ["Усе роблю повільно · сил дедалі менше", "Сил більше немає · вимикаюся", "Всередині порожнеча · нічого не відчуваю", "Усе тьмяне · усе сіре", "Тоскно · навіщо старатися?", "Немає сенсу · здаюся", "Мовчу · хочу побути на самоті", "Ховаюся · не шукайте мене", "Не зараз · поки не можу", "Тіло каже «ні» · ніби паралізує"]], ["Відстороненість", "Нічого не відчуваю", ["#E2E5EB", "#C2C8D3", "#D2D7E0"], ["Не розумію, що відчуваю", "Почуття приходять пізніше", "Мене ніби тут немає", "Не розумію сигналів тіла", "Ніщо не зачіпає"], ["Не знаходжу слів · у голові порожньо", "Важко зрозуміти · усе туманно", "До мене доходить із запізненням", "Накриває через кілька днів · дивно", "Я ніби далеко · дивлюся збоку", "Я ніби не тут · наче пливу", "Важко зрозуміти · вгадую", "Хочу їсти? Втомився(-лась)? Не знаю", "Усе тьмяне · усе сіре", "Ніщо не зачіпає · нічого не відчуваю"]], ["Чутливість до загрози", "Страх", ["#F2DAE5", "#E0B0C6", "#E9C4D5"], ["Мене це сильно зачепило", "Чекаю підступу", "Не можу розслабитися", "Мені треба знати", "Вловлюю настрій"], ["Кольнуло · боляче", "Це мене підкосило · всередині тривога", "Я насторожі · спостерігаю", "Весь час виглядаю небезпеку · втомлююся", "Нерви на межі · я напоготові", "Усе всередині натягнуте · не вимкнутися", "Не знаходжу спокою · треба дізнатися", "Чекаю найгіршого · хочу знати негайно", "Обережничаю · вдивляюся в обличчя", "Небезпека всюди"]], ["Думки врозтіч", "Розгубленість", ["#F2E7D0", "#E0C997", "#E9D8B3"], ["Гублюся", "Хто я сьогодні?", "Перескакую з одного на інше", "Не можу почати", "У голові забагато вкладок"], ["Немає опори · пливу за течією", "Гублю нитку · на чому я зупинився(-лась)?", "Хто я? · немає опори", "Не знаю · усе змінюється", "Гублю нитку · думки скачуть", "Змінююся · жодного порядку", "Ні за що не можу взятися", "Застрягаю · з чого почати?", "У голові тісно · ось-ось вимкнуся", "Думки врозтіч"]], ["Маскування", "Пригніченість", ["#E5DFF3", "#C6BAE6", "#D5CCEC"], ["Тримаюся", "У мене різні «я»", "Приховую, що зі мною", "Копіюю інших", "Граю роль"], ["Маска приросла · не зняти", "Поки тримаюся · втомлююся", "Яке з моїх «я» зараз?", "Перемикаюся · підлаштовуюся", "Стираю себе · мене не видно", "Ховаю частину себе · приховуюся", "Втрачаю себе · стаю чужим відображенням", "Наслідую · намагаюся вписатися", "Усе на автоматі · втомлююся", "Удаю · стежу за собою"]], ["Завмирання", "Безпорадність", ["#DAE3EB", "#B2C5D5", "#C6D4E0"], ["Усе зупинилося", "Тіло не слухається", "Зникли слова", "Не можу обрати", "Не можу почати"], ["Вимикаюся · повна зупинка", "Всього забагато · завмираю", "Ніби прикипів(-ла) до місця · не зрушити", "Важкість · важко ворушитися", "Слова зникли · у голові порожньо", "Мовчу · довго добираю слова", "Жоден варіант не підходить", "Вагаюся · тягне в обидва боки", "Не можу почати · ніби скувало", "Довго розгойдуюся"]], ["Прагнення догодити", "Провина", ["#EEE4D7", "#D8C2A5", "#E3D3BE"], ["Стаю таким(-ою), як треба іншим", "Уникаю конфліктів", "Беру на себе зайве", "Хочу бути непомітним(-ою)", "Не можу сказати «ні»"], ["Втрачаю себе в цій ролі", "Підлаштовуюся · поступаюся", "Мир за будь-яку ціну", "Згладжую кути · намагаюся всіх примирити", "Віддаю все до останньої краплі", "Допомагаю · намагаюся догодити", "Мене не видно · мені «нічого не треба»", "Стискаюся · затихаю", "Не можу відмовити · я в пастці", "Поступаюся · погоджуюся"]], ["Сором", "Мені соромно", ["#EBDDEC", "#D1B4D4", "#DECBE0"], ["Мене забагато", "Втрачений час", "Треба бути «нормальним»", "Аби лише не помітили", "Я все зіпсував(-ла)"], ["Зі мною щось не так · я ніби зламаний(-а)", "Мене забагато · мені ніяково", "Стараюся ще більше · чому я?", "Стільки років втрачено", "Сумую за минулим", "Ненавиджу свій мозок · це моя провина", "Обережничаю · тримаю оборону", "Якби вони дізналися, то пішли б", "Намагаюся виправити · знову перепрошую", "Не можу собі пробачити"]]];
@@ -472,15 +511,16 @@ zp.addEventListener('input',e=>{if(e.target.id!=='zl')return;const v=st.zones.ge
   const r=document.querySelector(`#zsum [data-z="${CSS.escape(st.az)}"]`); if(r){r.querySelector('.sw').style.opacity=(0.22+v.lvl*0.07).toFixed(2);r.querySelector('b').textContent=`${st.az} · ${v.lvl}/10`;}drawExtras();});
 const lvl=document.getElementById('lvl');
 lvl.addEventListener('input',()=>{st.lvl=+lvl.value;document.getElementById('lvlv').textContent=st.lvl;drawSide();});
-document.getElementById('reset').addEventListener('click',()=>{st.pick.clear();st.strokes=[];st.snaps={};document.getElementById('csit').value='';document.getElementById('cthk').value='';drawInk();st.zones.clear();st.az=null;st.nofeel=false;drawBody();st.lvl=5;lvl.value=5;document.getElementById('lvlv').textContent=5;if(st.zoom!==null)zoomOut();else render(st.off);drawList();drawSide();drawCmp();window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('reset').addEventListener('click',()=>{['r_cl','r_n','r_t1','r_t2','r_q','r_w','r_o','r_h','r_nx'].forEach(id=>document.getElementById(id).value='');st.rm&&st.rm.clear();if(typeof drawRM==='function')drawRM();repDirty=false;st.pick.clear();st.strokes=[];st.snaps={};document.getElementById('csit').value='';document.getElementById('cthk').value='';drawInk();st.zones.clear();st.az=null;st.nofeel=false;drawBody();st.lvl=5;lvl.value=5;document.getElementById('lvlv').textContent=5;if(st.zoom!==null)zoomOut();else render(st.off);drawList();drawSide();drawCmp();window.scrollTo({top:0,behavior:'smooth'});});
 
 const AROUSAL=[50,58,85,92,15,8,80,72,38,30,66,25];
 const COLORS=[["#d64545","біль, напруга"],["#f08a3c","жар, гнів"],["#e8c33a","збудження, тремтіння"],["#3d7dd8","холод"],["#8a5cc7","тривога"],["#8a8f99","оніміння, порожнеча"],["#45a06b","спокій, тепло"]];
-st.strokes=[]; st.snaps={}; st.ink={c:COLORS[0][0],w:5}; st.x={chain:false,win:false,cmp:false};
+st.strokes=[]; st.snaps={}; st.ink={c:COLORS[0][0],w:5}; st.x={chain:false,win:false,cmp:false,rep:false};
 const SVGS=[...document.querySelectorAll('.bsvg')];
 function posOf(g){ const b=gAr(g); return Math.max(3,Math.min(97,50+(b-50)*(0.55+0.07*st.lvl))); }
 function drawExtras(){
   const ss=secs();
+  if(st.x&&st.x.rep) setTimeout(repAuto,0);
   if(st.x.chain){
     document.getElementById('cemo').innerHTML = ss.length ? ss.map(g=>`<div><b>${esc(gName(g))}</b> <span class="m">· ${esc([...st.pick].filter(k=>grp(k)===g).sort().map(label).join(', ').toLowerCase())}</span></div>`).join('')+`<div class="m" style="margin-top:4px">сила ${st.lvl}/10</div>` : '<span class="m">Оберіть фрази на колесі</span>';
     const zs=[...st.zones.entries()];
@@ -500,8 +540,8 @@ function drawExtras(){
   }
 }
 function showX(){
-  ['chain','win','cmp'].forEach(k=>{document.getElementById(k).hidden=!st.x[k];document.querySelector(`#tpanel [data-x="${k}"]`).setAttribute('aria-pressed',st.x[k]);});
-  drawExtras(); if(st.x.cmp) drawCmp();
+  ['chain','win','cmp','rep'].forEach(k=>{document.getElementById(k).hidden=!st.x[k];document.querySelector(`#tpanel [data-x="${k}"]`).setAttribute('aria-pressed',st.x[k]);});
+  drawExtras(); if(st.x.cmp) drawCmp(); if(st.x.rep) repAuto();
 }
 document.getElementById('toolbtn').addEventListener('click',e=>{const p=document.getElementById('tpanel');p.hidden=!p.hidden;e.currentTarget.setAttribute('aria-expanded',!p.hidden);e.currentTarget.setAttribute('aria-pressed',!p.hidden);});
 document.getElementById('tpanel').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;st.x[b.dataset.x]=!st.x[b.dataset.x];showX();if(st.x[b.dataset.x])document.getElementById(b.dataset.x).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
@@ -562,8 +602,8 @@ function drawCmp(){
   }
   document.getElementById('cmpout').innerHTML=h;
 }
-document.getElementById('snapA').addEventListener('click',()=>{st.snaps.a=snap();drawCmp();});
-document.getElementById('snapB').addEventListener('click',()=>{st.snaps.b=snap();drawCmp();});
+document.getElementById('snapA').addEventListener('click',()=>{st.snaps.a=snap();drawCmp();repAuto();});
+document.getElementById('snapB').addEventListener('click',()=>{st.snaps.b=snap();drawCmp();repAuto();});
 drawPal();
 const INFO=[["Стан, у якому тіло й розум відчувають безпеку.", "Рівне дихання, розслаблені м'язи, ясні думки, бажання бути поруч з іншими.", "Зараз є ресурс: можна думати, планувати, бути в контакті. Варто помітити, що допомогло сюди прийти, щоб повертатися до цього."], ["Приплив енергії та інтересу, коли щось захоплює.", "Легкість, швидкість, бажання рухатися й робити, іноді важко зупинитися чи всидіти на місці.", "Є сильне джерело енергії. Важливо не витратити її всю одразу, щоб після злету не настав різкий спад."], ["Стан, коли подразників, справ чи людей більше, ніж нервова система встигає опрацювати.", "Туман у голові, роздратування від звуків і світла, важко переключатися, хочеться тиші й усамітнення.", "Системі потрібна пауза й менше вхідної інформації. Це не слабкість, а межа ресурсу на цей момент."], ["Сильна злість, що піднімається швидше, ніж встигаєш її помітити.", "Жар, стиснуті щелепи й кулаки, різкі слова, після спалаху часто жаль.", "Злість повідомляє, що порушено межу або під загрозою щось важливе. Її енергію можна спрямувати на захист потреби, а не на руйнування."], ["Стан, коли сили й інтерес зникають, а світ ніби тьмяніє.", "Важкість, повільність, бажання сховатися й ні з ким не говорити, «нічого не хочеться».", "Смуток допомагає прожити втрату чи виснаження і просить турботи, тепла й часу. Якщо стан триває тижнями, про це варто поговорити з фахівцем."], ["Захисне «приглушення» почуттів, коли їх забагато або вони здаються небезпечними.", "Ніби дивишся на себе збоку, важко назвати емоцію, почуття приходять із запізненням, тіло відчувається чужим.", "Психіка береже від перевантаження. Повертатися до відчуттів краще поступово: через тіло, дихання і безпечний контакт."], ["Налаштованість нервової системи на пошук небезпеки.", "Настороженість, стежиш за обличчями й звуками, важко розслабитися, очікуєш найгіршого.", "Страх захищає. Але коли небезпека минула, а тривога лишилася, тілу потрібно знову дізнатися, що зараз безпечно."], ["Стан, коли думки перескакують і їх не вдається зібрати докупи.", "Багато «вкладок» у голові, важко почати, губиться нитка, відчуття, що сьогодні ти не такий(-а), як учора.", "Часто це наслідок напруги чи втоми. Допомагає зовнішня опора: записати думки, обрати один маленький крок."], ["Стан, коли показуєш іншим не те, що відчуваєш, і підлаштовуєшся, щоб «вписатися».", "Втома від ролей, відчуття, що справжнього тебе ніхто не бачить, життя «на автоматі».", "Колись маска могла захищати. Зараз важливо знайти людей і місця, де її можна зняти й бути собою."], ["Реакція, коли тіло й думки ніби зупиняються.", "Важко рухатися, говорити, обрати чи почати; важкість і скутість, слова зникають.", "Це давня захисна реакція нервової системи, а не лінощі. Вихід з неї — через м'який рух, дихання і дуже маленькі кроки."], ["Звичка ставити потреби інших вище за свої, щоб уникнути конфлікту чи відторгнення.", "Важко сказати «ні», береш на себе зайве, з'являється провина, коли думаєш про себе.", "Це спосіб зберегти стосунки й відчуття безпеки. Водночас власні потреби теж важливі, і їх можна повертати поступово."], ["Болісне відчуття, що «щось не так» зі мною як із людиною, а не лише з учинком.", "Хочеться сховатися чи зникнути, жар в обличчі, опущений погляд, жорстка самокритика.", "Провина каже «я зробив(-ла) погано», сором — «я поганий(-а)». Сором слабшає, коли про нього можна сказати в безпечних стосунках."]];
 const dlg=document.getElementById('inf');
@@ -597,6 +637,92 @@ function setWheel(w){
 }
 document.getElementById('ws').addEventListener('click',()=>setWheel('s'));
 document.getElementById('we').addEventListener('click',()=>setWheel('e'));
+
+/* report */
+const METHODS=["Психоосвіта","КПТ","КПТ ПТСР (CPT)","ДПДГ (EMDR)","МАК","Піскова терапія","Тілесні техніки","Дихальні практики","Заземлення","Стабілізація","Робота з ресурсами"];
+st.rm=new Set(); let repDirty=false;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+(()=>{const d=new Date();$('r_d').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;})();
+function drawRM(){$('r_m').innerHTML=METHODS.map(m=>`<button class="chip" data-m="${esc(m)}" aria-pressed="${st.rm.has(m)}">${esc(m)}</button>`).join('');}
+$('r_m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;st.rm.has(m)?st.rm.delete(m):st.rm.add(m);drawRM();$('r_m').querySelector(`[data-m="${CSS.escape(m)}"]`)?.focus();repAuto();});
+function lvlPos(g,l){const b=gAr(g);return 50+(b-50)*(0.55+0.07*l);}
+function describe(sn,v,cl,when){
+  const ps=sn.pick, groups=[...new Set(ps.map(grp))].sort(), out=[];
+  if(groups.length){
+    const parts=groups.map(g=>{const ws=ps.filter(k=>grp(k)===g).sort().map(label).filter(w=>w!==gName(g));return `«${gName(g)}»${ws.length?' ('+ws.join('; ').toLowerCase()+')':''}`;});
+    out.push(`${when}${cl} ${v('обрав','обрала')} такі описи свого стану: ${parts.join(', ')}.`);
+    out.push(`Інтенсивність стану ${v('він','вона')} ${v('оцінив','оцінила')} на ${sn.lvl} з 10.`);
+    const zs=[0,0,0]; groups.forEach(g=>{const p=lvlPos(g,sn.lvl);zs[p>65?0:p<35?2:1]++;});
+    const zn=['гіперзбудження','вікна толерантності','гіпозбудження'].filter((x,i)=>zs[i]);
+    out.push(`За шкалою вікна толерантності стан відповідав зоні ${zn.join(' та ')}.`);
+  } else out.push(`${when}${cl} ${v('оцінив','оцінила')} інтенсивність свого стану на ${sn.lvl} з 10.`);
+  if(sn.zones.length) out.push('Тілесні відчуття: '+sn.zones.map(([z,o])=>`${z.toLowerCase()} — ${o.s.length?o.s.join(', ').toLowerCase()+', ':''}${o.lvl}/10`).join('; ')+'.');
+  else if(sn.nofeel) out.push(`Тілесних відчуттів ${v('він','вона')} не ${v('помічав','помічала')}.`);
+  return out.join(' ');
+}
+function buildReport(){
+  const g=$('r_g').value, v=(m,f)=>g==='f'?f:m, cl=g==='f'?'клієнтка':'клієнт', Cl=g==='f'?'Клієнтка':'Клієнт';
+  const val=id=>$(id).value.trim();
+  const dv=val('r_d'); const ds=dv?dv.split('-').reverse().join('.'):'';
+  const t1=val('r_t1')||(st.snaps.a?st.snaps.a.t:''), t2=val('r_t2')||(st.snaps.b?st.snaps.b.t:'');
+  const L=[];
+  L.push('ЗВІТ ПРО ПСИХОЛОГІЧНУ КОНСУЛЬТАЦІЮ','');
+  L.push(`Дата: ${ds||'—'}${t1||t2?` · Час: ${t1||'…'}–${t2||'…'}`:''}`);
+  L.push(`Формат: ${val('r_f')}${val('r_n')?` · Зустріч № ${val('r_n')}`:''}`);
+  L.push(`${Cl}: ${val('r_cl')||'—'}`);
+  L.push(`Психолог: ${val('r_p')||'—'}`);
+  const sec=(h,txt)=>{if(txt){L.push('',h,txt);}};
+  sec('Запит',val('r_q'));
+  const cur=snap(), A=st.snaps.a, B=st.snaps.b;
+  if(A) sec('Стан на початку зустрічі',describe(A,v,Cl,''));
+  else if(cur.pick.length||cur.zones.length) sec('Стан під час зустрічі',describe(cur,v,Cl,''));
+  const s1=$('csit').value.trim(), th=$('cthk').value.trim();
+  if(s1||th) sec('Ситуація та думки',[s1?`Ситуація: ${s1}${/[.!?…]$/.test(s1)?'':'.'}`:'',th?`Автоматична думка: «${th}».`:''].filter(Boolean).join(' '));
+  const used=[...st.rm]; const w=val('r_w');
+  sec('Хід зустрічі',[used.length?`Використано: ${used.join(', ')}.`:'',w].filter(Boolean).join(' '));
+  if(B){
+    let txt=describe(B,v,cl,'Наприкінці зустрічі ');
+    if(A){
+      const d=B.lvl-A.lvl;
+      txt+=` Інтенсивність стану змінилася з ${A.lvl} до ${B.lvl} з 10${d?` (${d<0?'зниження':'підвищення'} на ${Math.abs(d)} ${Math.abs(d)===1?'бал':Math.abs(d)<5?'бали':'балів'})`:', без змін'}.`;
+      const ga=new Set(A.pick.map(grp)),gb=new Set(B.pick.map(grp));
+      const gone=[...ga].filter(x=>!gb.has(x)).map(gName),came=[...gb].filter(x=>!ga.has(x)).map(gName);
+      if(gone.length) txt+=` Перестали бути актуальними: ${gone.map(x=>'«'+x+'»').join(', ')}.`;
+      if(came.length) txt+=` З'явилися: ${came.map(x=>'«'+x+'»').join(', ')}.`;
+      const za=new Map(A.zones),zb=new Map(B.zones),all=[...new Set([...za.keys(),...zb.keys()])];
+      if(all.length) txt+=' Зміни в тілі: '+all.map(z=>`${z.toLowerCase()} ${za.has(z)?za.get(z).lvl:'—'} → ${zb.has(z)?zb.get(z).lvl:'—'}`).join('; ')+'.';
+    }
+    sec('Стан наприкінці зустрічі',txt);
+  }
+  sec('Спостереження психолога',val('r_o'));
+  sec('Домашнє завдання та рекомендації',val('r_h'));
+  sec('План наступної зустрічі',val('r_nx'));
+  L.push('','','Психолог ____________________  '+(val('r_p').split(',')[0]||''));
+  return L.join('\n');
+}
+function repAuto(){ if(!st.x.rep||repDirty) return; $('r_txt').value=buildReport(); }
+['r_cl','r_g','r_n','r_d','r_t1','r_t2','r_f','r_p','r_q','r_w','r_o','r_h','r_nx','csit','cthk'].forEach(id=>{$(id).addEventListener('input',repAuto);$(id).addEventListener('change',repAuto);});
+$('r_txt').addEventListener('input',()=>{repDirty=true;});
+$('r_re').addEventListener('click',()=>{repDirty=false;repAuto();rtoast('Текст оновлено');});
+const rtoast=m=>{$('r_toast').textContent=m;clearTimeout(rtoast.h);rtoast.h=setTimeout(()=>$('r_toast').textContent='',3500);};
+const HEADS=new Set(['Запит','Стан на початку зустрічі','Стан під час зустрічі','Ситуація та думки','Хід зустрічі','Стан наприкінці зустрічі','Спостереження психолога','Домашнє завдання та рекомендації','План наступної зустрічі']);
+function repHTML(){
+  const lines=$('r_txt').value.split('\n'); let h='';
+  lines.forEach((l,i)=>{const s=l.trim(); if(!s) return;
+    if(i===0) h+=`<h1>${esc(s)}</h1>`; else if(HEADS.has(s)) h+=`<h2>${esc(s)}</h2>`; else h+=`<p>${esc(s)}</p>`;});
+  return h;
+}
+$('r_copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('r_txt').value);rtoast('Скопійовано');}catch(e){$('r_txt').select();rtoast('Текст виділено — скопіюйте його вручну');}});
+$('r_doc').addEventListener('click',()=>{
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Звіт</title><style>@page{size:21cm 29.7cm;margin:2cm}body{font-family:'Times New Roman';font-size:14pt;line-height:1.5}h1{font-size:14pt;text-align:center;color:#5a6b2e}h2{font-size:14pt;color:#5a6b2e;margin:12pt 0 4pt}p{margin:0 0 6pt}</style></head><body>${repHTML()}</body></html>`;
+  try{const b=new Blob(['﻿',html],{type:'application/msword'}),u=URL.createObjectURL(b),a=document.createElement('a');
+    const nm=('Звіт '+($('r_cl').value.trim()||'')+' '+($('r_d').value||'')).trim().replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ');
+    a.href=u;a.download=nm+'.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);rtoast('Файл Word підготовлено');}
+  catch(e){rtoast('Завантаження тут заблоковане — відкрийте колесо в «Психологічному кабінеті»');}
+});
+$('r_pdf').addEventListener('click',()=>{$('printv').innerHTML=repHTML();try{window.print();}catch(e){rtoast('Друк тут заблокований — відкрийте колесо в «Психологічному кабінеті»');}});
+drawRM();
 render(0); drawSide(); drawBody(); showX();
 }
 </script>
